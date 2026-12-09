@@ -76,7 +76,8 @@ def run(source,output,max_mib=64,max_candidates=10000,log=print,cancel=None,*,au
                                 dest=P.no_links(recovered/f'{off:016x}.{kind}');tmp=recovered/('.partial_'+uuid.uuid4().hex)
                                 try:
                                     h=E.copy_range(reader,off,end,tmp,cancel)
-                                    with tmp.open('rb') as f:os.fsync(f.fileno())
+                                    # Flush only the derived staging file with a writable handle (Windows).
+                                    with tmp.open('r+b') as f:os.fsync(f.fileno())
                                     if dest.exists():
                                         if not profiles.plain(dest) or dest.stat().st_size!=end-off or E.sha256(dest,cancel)!=h:raise IOError('Candidato no registrado incompatible; no se sobrescribe.')
                                     else:tmp.rename(dest)

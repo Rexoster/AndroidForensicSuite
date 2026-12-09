@@ -220,7 +220,8 @@ def run(adapter,output,profile='acquire',*,authorized=False,log=print,cancel=Non
                             if offset<row['size']:adapter.pull_from(name,tmp,offset,row['size'],cancel)
                         else:adapter.pull(name,tmp,cancel)
                         if not profiles.plain(tmp) or tmp.stat().st_size!=row['size'] or E.sha256(tmp,cancel)!=source_hash or adapter.stat(name,cancel)!=(row['size'],row['mtime']) or adapter.digest(name,cancel)!=source_hash:raise IOError('La copia o el origen cambió durante la adquisición.')
-                        with tmp.open('rb') as f:os.fsync(f.fileno())
+                        # Flush only the derived staging file with a writable handle (Windows).
+                        with tmp.open('r+b') as f:os.fsync(f.fileno())
                         with c:c.execute('UPDATE files SET state="preparado",digest=?,error=NULL WHERE id=?',(source_hash,row['id']))
                         dest.parent.mkdir(parents=True,exist_ok=True);projects.no_links(dest)
                         if dest.exists():raise FileExistsError('Destino ocupado')

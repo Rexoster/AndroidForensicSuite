@@ -1,3 +1,4 @@
+from contextlib import closing
 import json, tempfile, threading, unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -46,7 +47,7 @@ class V28(unittest.TestCase):
     def test_sqlite_two_outputs(self):
         import sqlite3
         p=self.root/'sample.db'
-        with sqlite3.connect(p) as con:con.execute('create table t(v)');con.execute('insert into t values(1)')
+        with closing(sqlite3.connect(p)) as con, con:con.execute('create table t(v)');con.execute('insert into t values(1)')
         h=E.sha256(p);commands=[]
         class Fake:
             returncode=0

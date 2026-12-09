@@ -10,7 +10,7 @@ class SecurityReview(unittest.TestCase):
         tool=self.root/'java.exe';tool.write_bytes(b'not executable')
         with patch('subprocess.run',side_effect=AssertionError('child')),patch('subprocess.Popen',side_effect=AssertionError('child')),patch.object(D,'java_ok',side_effect=AssertionError('java')),patch.object(D.importlib,'import_module',side_effect=AssertionError('import')):
             r=T.inventory({'java':str(tool)},self.root)
-        self.assertEqual(r['java']['estado'],'solo_localizado');self.assertEqual(r['java']['ruta'],str(tool));self.assertNotIn('verificado',[x['estado'] for x in r.values()])
+        self.assertEqual(r['java']['estado'],'solo_localizado');self.assertTrue(Path(r['java']['ruta']).samefile(tool));self.assertNotIn('verificado',[x['estado'] for x in r.values()])
     def test_passive_ignores_relative_path(self):
         tool=self.root/'adb.exe';tool.write_bytes(b'x')
         with patch.dict(os.environ,{'PATH':'.','LOCALAPPDATA':str(self.root),'ANDROID_HOME':'','ANDROID_SDK_ROOT':''}):

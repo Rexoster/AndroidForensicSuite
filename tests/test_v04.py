@@ -1,3 +1,4 @@
+from contextlib import closing
 import json, tempfile, threading, unittest, struct, zlib, sqlite3
 from pathlib import Path
 from unittest.mock import patch
@@ -29,7 +30,7 @@ class V04(unittest.TestCase):
         event=threading.Event()
         def pull(exe,d,folder,logfile,cancel):
             (folder/'photo.jpg').write_bytes(b'example'); (folder/'duplicate.jpg').write_bytes(b'example')
-            with sqlite3.connect(folder/'db.sqlite') as db: db.execute('create table t(x)'); db.execute('insert into t values (123)')
+            with closing(sqlite3.connect(folder/'db.sqlite')) as db, db: db.execute('create table t(x)'); db.execute('insert into t values (123)')
             if stop: cancel.set(); E.check(cancel)
             return rc
         with patch('automatic.resolve_adb',return_value='fake'),patch('automatic.discover',return_value=[DEV]),patch('automatic.run_pull',side_effect=pull):

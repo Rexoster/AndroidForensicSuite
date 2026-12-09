@@ -20,7 +20,9 @@ def no_links(p):
         if not q.exists() and not q.is_symlink(): continue
         s=q.lstat()
         if stat.S_ISLNK(s.st_mode) or getattr(s,'st_file_attributes',0)&0x400: raise ValueError('No se admiten enlaces o puntos de reanálisis en el proyecto o destino.')
-    return p
+    # Canonicalize only after rejecting links and reparse points. Windows
+    # may spell the same directory using an 8.3 alias (e.g. RUNNER~1).
+    return p.resolve(strict=False)
 
 def atomic_json(path,obj):
     tmp=path.with_name('.'+path.name+'.'+uuid.uuid4().hex+'.tmp')

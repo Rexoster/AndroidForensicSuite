@@ -31,7 +31,7 @@ class UpdateTests(unittest.TestCase):
     def test_rollback_on_smoke_failure(self):
         self.make()
         def check(root):
-            if root==self.root:raise RuntimeError('test failure')
+            if root.samefile(self.root):raise RuntimeError('test failure')
         with self.assertRaises(RuntimeError):U.apply(self.root,self.package,check=check)
         self.assertEqual(U.installed_version(self.root),'0.34.0');self.assertEqual(U.current(self.root)['state'],'rolled_back');self.assertFalse((self.root/'update_ui.py').exists())
     def test_interruption_recovery(self):

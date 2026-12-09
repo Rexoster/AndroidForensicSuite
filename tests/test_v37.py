@@ -21,7 +21,7 @@ class ReviewedInstall(unittest.TestCase):
         tool=self.root/'adb.exe';tool.write_bytes(b'synthetic non executable')
         with patch('subprocess.run',side_effect=AssertionError('execution')),patch('subprocess.Popen',side_effect=AssertionError('execution')):
             r=C.register_reviewed_tool('adb',tool,approved=True,base=self.root/'config')
-        self.assertEqual(r['adb'],str(tool))
+        self.assertTrue(Path(r['adb']).samefile(tool))
     def test_reject_unapproved_and_wrong_tool(self):
         tool=self.root/'unknown.exe';tool.write_bytes(b'x')
         with self.assertRaises(ValueError):C.register_reviewed_tool('adb',tool)
