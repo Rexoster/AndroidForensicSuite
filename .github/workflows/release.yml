@@ -97,7 +97,7 @@ jobs:
           if ($p.ExitCode -ne 0) { throw 'Autoprueba del EXE instalado falló' }
           Copy-Item $report release/installed-check.json
           Get-ChildItem release -File | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content release/SHA256SUMS.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: AFS-Windows-x64
           path: release/
