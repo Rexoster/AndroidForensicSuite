@@ -5,7 +5,7 @@ import setup_core as core
 
 LABELS={'sqlitecli':'SQLite CLI / recuperación','adb':'ADB / Platform-Tools','photorec':'PhotoRec / TestDisk','ffprobe':'FFmpeg / FFprobe','exiftool':'ExifTool','tsk':'The Sleuth Kit','aleapp':'ALEAPP','fqlite':'FQLite headless','java':'Java 21+','pyewf':'libewf / pyewf','pillow':'Pillow (vista JPEG / WebP)'}
 ARCHIVES={'tsk':'sleuthkit/sleuthkit','aleapp':'abrignoni/ALEAPP','fqlite':'pawlaszczyk/fqlite'}
-MODULES={'pyewf':('pyewf','libewf-python','20260924'),'pillow':('PIL','Pillow','12.3.0')}
+MODULES={'pyewf':('pyewf','libewf-python','20260924'),'pillow':('PIL','Pillow','13.0.0')}
 LIMIT=1024**3
 
 

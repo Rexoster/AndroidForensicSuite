@@ -7,7 +7,7 @@ import dependencies as D
 import trust_review as T
 
 ORDER=('java','sqlitecli','adb','photorec','ffprobe','exiftool','tsk','aleapp','fqlite','pyewf','pillow','crypto')
-PYPI={'pyewf':(('libewf-python','20260924'),),'pillow':(('Pillow','12.3.0'),),'crypto':(('cryptography','46.0.7'),('cffi','2.0.0'),('pycparser','2.23'))}
+PYPI={'pyewf':(('libewf-python','20260924'),),'pillow':(('Pillow','13.0.0'),),'crypto':(('cryptography','46.0.7'),('cffi','2.0.0'),('pycparser','2.23'))}
 
 def winget_command(key):
     if sys.platform!='win32': raise RuntimeError('WinGet requiere Windows.')
