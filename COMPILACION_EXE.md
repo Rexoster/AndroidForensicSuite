@@ -1,0 +1,21 @@
+# Android Forensic Suite 0.39 — proyecto de compilación Windows (candidato)
+
+**No es un EXE compilado. No instalar ni ejecutar si Norton sigue bloqueando el programa.** Esta carpeta conserva el código de la versión 0.39; los cambios preparan una distribución convencional, no una forma de saltar la detección. No se incluye certificado ni firma. No se descargó ninguna dependencia para esta entrega.
+
+## Flujo de publicación (para el responsable técnico)
+
+1. Obtener resolución independiente de la alerta IDP.Generic por Norton: https://submissions.norton.com/submitsample . No restaurar la cuarentena, excluir archivos ni desactivar el antivirus. Revisar el código y las dependencias, sus versiones exactas, hashes independientes, firmas y licencias.
+2. En una VM Windows x64 limpia y aprobada para pruebas, disponer de Python oficial x64, PyInstaller oficial, Inno Setup oficial y herramientas de firma autorizadas. Instalar en el entorno de compilación las versiones previamente revisadas de Pillow, libewf-python, cryptography, cffi y pycparser y dependencias transitivas. No se proporciona un lock de wheels Windows verificado; elaborarlo y aprobarlo antes de compilar. No usar una fuente no autorizada. No instalar herramientas automáticamente desde este documento.
+3. Solo después de completar la revisión independiente: `python Compilar_Windows_Revision.py --revision-aprobada --registro-revision RUTA_AL_INFORME` . El script ejecuta regresión y prueba del candidato local; no descarga herramientas. La compilación genera una carpeta onedir, con runtime Python y bibliotecas internas. No es un EXE portátil aislado de esa carpeta.
+4. Firmar el EXE de aplicación con el certificado auténtico del editor y revisar su Authenticode. Configurar `AFSApprovedSigner` en Inno Setup para firmar con ese certificado y sellado de tiempo, no un certificado improvisado. Abrir `Instalador_Windows.iss` y compilar con Inno Setup; requiere SignTool y SignedUninstaller. No desactivar las firmas. El instalador esperado es `dist-installer/AndroidForensicSuite_Setup.exe`. No se genera aquí.
+5. En Windows, verificar las firmas del EXE, Setup y desinstalador, ejecutar análisis Norton y solicitar evaluación del proveedor si aparece cualquier alerta. Validar la instalación limpia sin Python, los 24 módulos, la instalación de cada motor externo desde su fuente original, la asociación .afsproj y una actualización encima de la instalación previa sin perder proyectos o configuraciones. Probar recuperación solo sobre datos de laboratorio autorizados, no sobre teléfonos o datos personales mientras se valida el programa. Si falla una comprobación, no publicar.
+
+## Alcance y límites
+
+- Se conserva el código fuente de los 24 modos y los motores anteriores. La compilación pretende integrar Python, Tk y los tres grupos de bibliotecas Pillow, pyewf, cryptography con sus dependencias.
+- El centro de dependencias dispone de una entrada de aplicación propia (`--dependencias`). Los instaladores externos siguen siendo supervisados: WinGet y publicaciones originales de GitHub. El código no fuerza instalación ante errores. Un runtime congelado no ejecuta pip; si falta una biblioteca interna, se necesita una nueva compilación revisada.
+- El instalador convencional contempla una carpeta estable por usuario, accesos directos, asociación opcional y firma del instalador/desinstalador. Las actualizaciones del EXE se plantean mediante el siguiente Setup firmado, no mediante `.afsupdate` (que sigue siendo para la versión fuente). No se ha probado la migración desde una instalación antigua ni la actualización EXE en Windows.
+- ALEAPP en formato script puede requerir Python externo; el ejecutable del proveedor es preferible si está disponible y aprobado. MTP, adquisición de particiones, cifrado del proyecto activo y pruebas físicas siguen con las limitaciones originales. No se afirma compatibilidad total de motores ni de instaladores en Windows.
+- Las funciones de compilación y firma no se han ejecutado aquí. No se ha determinado la causa exacta de Norton ni obtenido aprobación del fabricante. Un archivo firmado tampoco garantiza que un antivirus no lo detecte.
+
+Referencias: https://pyinstaller.org/en/stable/ ; https://jrsoftware.org/inno-setup ; https://jrsoftware.org/inno-setup/documentation/topic_setup_signtool.htm .

@@ -1,0 +1,15 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package e2fsprogs is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  logsave
+
+E: Unable to locate package sqlite3
+E: Package 'e2fsprogs' has no installation candidate
+E: Unable to locate package f2fs-tools
+E: Unable to locate package ewf-tools
+E: Unable to locate package python3-libewf
+E: Unable to locate package libimage-exiftool-perl

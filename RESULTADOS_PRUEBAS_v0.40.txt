@@ -1,0 +1,543 @@
+test_aleapp_command (test_advanced.AdvancedTests.test_aleapp_command) ... ok
+test_btree_residue (test_advanced.AdvancedTests.test_btree_residue) ... ok
+test_catalog_duplicates_and_cache (test_advanced.AdvancedTests.test_catalog_duplicates_and_cache) ... ok
+test_catalog_separate (test_advanced.AdvancedTests.test_catalog_separate) ... ok
+test_ext_probe (test_advanced.AdvancedTests.test_ext_probe) ... ok
+test_external_failure (test_advanced.AdvancedTests.test_external_failure) ... ok
+test_external_real_subprocess_simulated_tool (test_advanced.AdvancedTests.test_external_real_subprocess_simulated_tool) ... ok
+test_f2fs_probe (test_advanced.AdvancedTests.test_f2fs_probe) ... ok
+test_fqlite_command (test_advanced.AdvancedTests.test_fqlite_command) ... ok
+test_gif (test_advanced.AdvancedTests.test_gif) ... ok
+test_gif_truncated (test_advanced.AdvancedTests.test_gif_truncated) ... ok
+test_inspect_cancel (test_advanced.AdvancedTests.test_inspect_cancel) ... ok
+test_mbr_partition (test_advanced.AdvancedTests.test_mbr_partition) ... ok
+test_mp4 (test_advanced.AdvancedTests.test_mp4) ... ok
+test_mp4_missing_moov (test_advanced.AdvancedTests.test_mp4_missing_moov) ... ok
+test_photorec_command (test_advanced.AdvancedTests.test_photorec_command) ... ok
+test_riff_bad_length (test_advanced.AdvancedTests.test_riff_bad_length) ... ok
+test_sqlite_carve (test_advanced.AdvancedTests.test_sqlite_carve) ... ok
+test_sqlite_signature_cross_chunk (test_advanced.AdvancedTests.test_sqlite_signature_cross_chunk) ... ok
+test_tsk_command (test_advanced.AdvancedTests.test_tsk_command) ... ok
+test_wav_webp_avi (test_advanced.AdvancedTests.test_wav_webp_avi) ... ok
+test_adb_invalid_serial (test_engine.Tests.test_adb_invalid_serial) ... ok
+test_cancel (test_engine.Tests.test_cancel) ... ok
+test_carve_all_and_hash (test_engine.Tests.test_carve_all_and_hash) ... ok
+test_cross_chunk (test_engine.Tests.test_cross_chunk) ... ok
+test_freelist_residue (test_engine.Tests.test_freelist_residue) ... ok
+test_inventory_and_sqlite (test_engine.Tests.test_inventory_and_sqlite) ... ok
+test_limit (test_engine.Tests.test_limit) ... ok
+test_reject_bad_png_and_truncated_jpg (test_engine.Tests.test_reject_bad_png_and_truncated_jpg) ... ok
+test_separate (test_engine.Tests.test_separate) ... ok
+test_wal_residue (test_engine.Tests.test_wal_residue) ... ok
+test_ffprobe_real (test_v03.V03.test_ffprobe_real) ... ok
+test_ffprobe_real_fragmented_mp4 (test_v03.V03.test_ffprobe_real_fragmented_mp4) ... ok
+test_fragmented_mp4 (test_v03.V03.test_fragmented_mp4) ... ok
+test_gpt_case (test_v03.V03.test_gpt_case) ... ok
+test_gpt_corrupt_primary_backup_valid (test_v03.V03.test_gpt_corrupt_primary_backup_valid) ... ok
+test_gpt_header_crc (test_v03.V03.test_gpt_header_crc) ... ok
+test_gpt_valid (test_v03.V03.test_gpt_valid) ... ok
+test_ranges_invalid (test_v03.V03.test_ranges_invalid) ... ok
+test_reconstruct (test_v03.V03.test_reconstruct) ... ok
+test_reconstruct_cancel (test_v03.V03.test_reconstruct_cancel) ... ok
+test_split_cancel (test_v03.V03.test_split_cancel) ... ok
+test_split_carve (test_v03.V03.test_split_carve) ... ok
+test_split_duplicate (test_v03.V03.test_split_duplicate) ... ok
+test_split_seek (test_v03.V03.test_split_seek) ... ok
+test_split_truncation (test_v03.V03.test_split_truncation) ... ok
+test_cancel_pipeline (test_v04.V04.test_cancel_pipeline) ... ok
+test_changed_transport (test_v04.V04.test_changed_transport) ... ok
+test_empty_discovery (test_v04.V04.test_empty_discovery) ... ok
+test_no_consent (test_v04.V04.test_no_consent) ... ok
+test_parse_devices (test_v04.V04.test_parse_devices) ... ok
+test_partial_pipeline (test_v04.V04.test_partial_pipeline) ... ok
+test_pipeline (test_v04.V04.test_pipeline) ... /usr/lib/python3.13/unittest/mock.py:2247: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6963fb46d0>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/mock.py:2247: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6963fb4a90>
+  def __init__(self, name, parent):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pull_arguments (test_v04.V04.test_pull_arguments) ... ok
+test_selection (test_v04.V04.test_selection) ... ok
+test_sparse (test_v04.V04.test_sparse) ... ok
+test_sparse_bad_crc (test_v04.V04.test_sparse_bad_crc) ... ok
+test_sparse_cancel (test_v04.V04.test_sparse_cancel) ... ok
+test_sparse_limit (test_v04.V04.test_sparse_limit) ... ok
+test_sparse_truncated (test_v04.V04.test_sparse_truncated) ... ok
+test_bad_frame (test_v05.V05.test_bad_frame) ... ok
+test_bad_header (test_v05.V05.test_bad_header) ... ok
+test_cancellation (test_v05.V05.test_cancellation) ... ok
+test_freelist_real (test_v05.V05.test_freelist_real) ... ok
+test_invalid_record (test_v05.V05.test_invalid_record) ... ok
+test_inventory_integration (test_v05.V05.test_inventory_integration) ... ok
+test_limits (test_v05.V05.test_limits) ... ok
+test_real_wal_versions (test_v05.V05.test_real_wal_versions) ... ok
+test_record_types (test_v05.V05.test_record_types) ... ok
+test_truncated (test_v05.V05.test_truncated) ... ok
+test_uncommitted_and_big_endian (test_v05.V05.test_uncommitted_and_big_endian) ... ok
+test_evidence_preview (test_v06.NewTests.test_evidence_preview) ... ok
+test_evidence_symlink (test_v06.NewTests.test_evidence_symlink) ... ok
+test_ewf_cancel (test_v06.NewTests.test_ewf_cancel) ... ok
+test_ewf_capacity (test_v06.NewTests.test_ewf_capacity) ... ok
+test_ewf_changed (test_v06.NewTests.test_ewf_changed) ... ok
+test_ewf_duplicate (test_v06.NewTests.test_ewf_duplicate) ... ok
+test_ewf_export (test_v06.NewTests.test_ewf_export) ... /usr/lib/python3.13/json/encoder.py:355: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f6965554130>
+  items = dct.items()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_ewf_truncated (test_v06.NewTests.test_ewf_truncated) ... ok
+test_pipeline_cancel (test_v06.NewTests.test_pipeline_cancel) ... ok
+test_pipeline_folder_and_optional_failure (test_v06.NewTests.test_pipeline_folder_and_optional_failure) ... ok
+test_pipeline_permission (test_v06.NewTests.test_pipeline_permission) ... ok
+test_pipeline_raw (test_v06.NewTests.test_pipeline_raw) ... ok
+test_config (test_v07.SetupTests.test_config) ... ok
+test_copy (test_v07.SetupTests.test_copy) ... ok
+test_failure_not_ready (test_v07.SetupTests.test_failure_not_ready) ... ok
+test_find_package (test_v07.SetupTests.test_find_package) ... ok
+test_fixed_ids (test_v07.SetupTests.test_fixed_ids) ... ok
+test_install_path_and_code (test_v07.SetupTests.test_install_path_and_code) ... ok
+test_png_preview (test_v07.SetupTests.test_png_preview) ... ok
+test_preview_no_traversal (test_v07.SetupTests.test_preview_no_traversal) ... ok
+test_reject_dimensions_and_format (test_v07.SetupTests.test_reject_dimensions_and_format) ... ok
+test_shortcut_command (test_v07.SetupTests.test_shortcut_command) ... ok
+test_aleapp_arch (test_v08.DependenciesTests.test_aleapp_arch) ... ok
+test_archive_lookup (test_v08.DependenciesTests.test_archive_lookup) ... ok
+test_download_hash (test_v08.DependenciesTests.test_download_hash) ... ok
+test_java_version (test_v08.DependenciesTests.test_java_version) ... ok
+test_jpeg_webp_preview (test_v08.DependenciesTests.test_jpeg_webp_preview) ... ok
+test_missing_java (test_v08.DependenciesTests.test_missing_java) ... ok
+test_module_hashed_install (test_v08.DependenciesTests.test_module_hashed_install) ... ok
+test_prior_config (test_v08.DependenciesTests.test_prior_config) ... ok
+test_release_validation (test_v08.DependenciesTests.test_release_validation) ... ok
+test_skip_installed (test_v08.DependenciesTests.test_skip_installed) ... ok
+test_tsk_require_suite (test_v08.DependenciesTests.test_tsk_require_suite) ... ok
+test_zip_bad (test_v08.DependenciesTests.test_zip_bad) ... ok
+test_zip_duplicates (test_v08.DependenciesTests.test_zip_duplicates) ... ok
+test_zip_normal (test_v08.DependenciesTests.test_zip_normal) ... ok
+test_zip_symlink (test_v08.DependenciesTests.test_zip_symlink) ... ok
+test_actual_mp4 (test_v09.MediaTests.test_actual_mp4) ... ok
+test_actual_webm (test_v09.MediaTests.test_actual_webm) ... ok
+test_bad_doctype (test_v09.MediaTests.test_bad_doctype) ... ok
+test_carve_and_preserve (test_v09.MediaTests.test_carve_and_preserve) ... ok
+test_fake_video (test_v09.MediaTests.test_fake_video) ... ok
+test_finite_ebml (test_v09.MediaTests.test_finite_ebml) ... ok
+test_forced_demuxer (test_v09.MediaTests.test_forced_demuxer) ... ok
+test_path_escape (test_v09.MediaTests.test_path_escape) ... ok
+test_truncated (test_v09.MediaTests.test_truncated) ... ok
+test_unknown_size (test_v09.MediaTests.test_unknown_size) ... ok
+test_audio (test_v10.VideoLabTests.test_audio) ... ok
+test_bad (test_v10.VideoLabTests.test_bad) ... ok
+test_cancel_before (test_v10.VideoLabTests.test_cancel_before) ... ok
+test_fragmented_truncated (test_v10.VideoLabTests.test_fragmented_truncated) ... ok
+test_invalid_operation (test_v10.VideoLabTests.test_invalid_operation) ... ok
+test_output_inside (test_v10.VideoLabTests.test_output_inside) ... ok
+test_probe (test_v10.VideoLabTests.test_probe) ... ok
+test_remux (test_v10.VideoLabTests.test_remux) ... ok
+test_install_has_all_local_modules (test_v11.CoreTests.test_install_has_all_local_modules) ... ok
+test_invalid_interval (test_v11.CoreTests.test_invalid_interval) ... ok
+test_png_reject_short (test_v11.CoreTests.test_png_reject_short) ... ok
+test_cancel (test_v11.FrameTests.test_cancel) ... ok
+test_extract_png (test_v11.FrameTests.test_extract_png) ... ok
+test_inside (test_v11.FrameTests.test_inside) ... ok
+test_invalid_video (test_v11.FrameTests.test_invalid_video) ... ok
+test_partial_motor_output (test_v11.FrameTests.test_partial_motor_output) ... ok
+test_reject_escape (test_v11.FrameTests.test_reject_escape) ... ok
+test_thumbnail_image (test_v11.FrameTests.test_thumbnail_image) ... ok
+test_thumbnail_video (test_v11.FrameTests.test_thumbnail_video) ... ok
+test_truncated (test_v11.FrameTests.test_truncated) ... ok
+test_bad_init (test_v12.FragmentTests.test_bad_init) ... ok
+test_duplicate_rejected (test_v12.FragmentTests.test_duplicate_rejected) ... ok
+test_gap_rejected (test_v12.FragmentTests.test_gap_rejected) ... ok
+test_inside_rejected (test_v12.FragmentTests.test_inside_rejected) ... ok
+test_real_assembly (test_v12.FragmentTests.test_real_assembly) ... ok
+test_bad_f2fs (test_v12.MetadataTests.test_bad_f2fs) ... ok
+test_box_invalid (test_v12.MetadataTests.test_box_invalid) ... ok
+test_ext_groups (test_v12.MetadataTests.test_ext_groups) ... ok
+test_ext_partition_boundary (test_v12.MetadataTests.test_ext_partition_boundary) ... ok
+test_ext_truncated (test_v12.MetadataTests.test_ext_truncated) ... ok
+test_f2fs_duplicate (test_v12.MetadataTests.test_f2fs_duplicate) ... ok
+test_installer_files (test_v12.MetadataTests.test_installer_files) ... ok
+test_stats (test_v12.MetadataTests.test_stats) ... ok
+test_stats_cancel (test_v12.MetadataTests.test_stats_cancel) ... ok
+test_bitmap_count (test_v13.V13.test_bitmap_count) ... ok
+test_ewf_invalid_digest (test_v13.V13.test_ewf_invalid_digest) ... ok
+test_ewf_match (test_v13.V13.test_ewf_match) ... ok
+test_ewf_mismatch (test_v13.V13.test_ewf_mismatch) ... ok
+test_ewf_missing_digest (test_v13.V13.test_ewf_missing_digest) ... ok
+test_module_import_fail (test_v13.V13.test_module_import_fail) ... ok
+test_module_wrong_api (test_v13.V13.test_module_wrong_api) ... ok
+test_packaged_module (test_v13.V13.test_packaged_module) ... ok
+test_snapshot_cap (test_v13.V13.test_snapshot_cap) ... ok
+test_snapshot_corrupt_last_commit (test_v13.V13.test_snapshot_corrupt_last_commit) ... ok
+test_snapshot_integration (test_v13.V13.test_snapshot_integration) ... ok
+test_snapshot_no_wal (test_v13.V13.test_snapshot_no_wal) ... ok
+test_snapshot_real_overflow (test_v13.V13.test_snapshot_real_overflow) ... ok
+test_transcode_real (test_v13.V13.test_transcode_real) ... ok
+test_allocated_root_and_free_candidate (test_v14.InodeSampleTests.test_allocated_root_and_free_candidate) ... ok
+test_truncated_table (test_v14.InodeSampleTests.test_truncated_table) ... ok
+test_extended_truncation (test_v14.PrefixChecks.test_extended_truncation) ... ok
+test_install (test_v14.PrefixChecks.test_install) ... ok
+test_missing_header (test_v14.PrefixChecks.test_missing_header) ... ok
+test_size_zero (test_v14.PrefixChecks.test_size_zero) ... ok
+test_cancel (test_v14.RealPrefix.test_cancel) ... ok
+test_complete (test_v14.RealPrefix.test_complete) ... ok
+test_error_not_published (test_v14.RealPrefix.test_error_not_published) ... ok
+test_no_complete_segment (test_v14.RealPrefix.test_no_complete_segment) ... ok
+test_partial_plan (test_v14.RealPrefix.test_partial_plan) ... ok
+test_real_rescue (test_v14.RealPrefix.test_real_rescue) ... ok
+test_sequence_break (test_v14.RealPrefix.test_sequence_break) ... ok
+test_cancel (test_v15.ExtTest.test_cancel) ... ok
+test_encrypted_rejected (test_v15.ExtTest.test_encrypted_rejected) ... ok
+test_external_leaf (test_v15.ExtTest.test_external_leaf) ... ok
+test_free_candidate (test_v15.ExtTest.test_free_candidate) ... ok
+test_full_export (test_v15.ExtTest.test_full_export) ... ok
+test_inline_root (test_v15.ExtTest.test_inline_root) ... ok
+test_install (test_v15.ExtTest.test_install) ... ok
+test_logical_overlap (test_v15.ExtTest.test_logical_overlap) ... ok
+test_no_export_on_error (test_v15.ExtTest.test_no_export_on_error) ... ok
+test_partition_offset (test_v15.ExtTest.test_partition_offset) ... ok
+test_physical_overlap (test_v15.ExtTest.test_physical_overlap) ... ok
+test_reused_block (test_v15.ExtTest.test_reused_block) ... ok
+test_truncated (test_v15.ExtTest.test_truncated) ... ok
+test_unwritten_zero (test_v15.ExtTest.test_unwritten_zero) ... ok
+test_active_excluded (test_v16.ScanTest.test_active_excluded) ... ok
+test_cancel (test_v16.ScanTest.test_cancel) ... ok
+test_candidate_limit (test_v16.ScanTest.test_candidate_limit) ... ok
+test_free_candidate (test_v16.ScanTest.test_free_candidate) ... ok
+test_install (test_v16.ScanTest.test_install) ... ok
+test_invalid_range (test_v16.ScanTest.test_invalid_range) ... ok
+test_partial_report (test_v16.ScanTest.test_partial_report) ... ok
+test_range_resume (test_v16.ScanTest.test_range_resume) ... ok
+test_report_integrity (test_v16.ScanTest.test_report_integrity) ... ok
+test_reused_rejected (test_v16.ScanTest.test_reused_rejected) ... ok
+test_uninitialized_skipped (test_v16.ScanTest.test_uninitialized_skipped) ... ok
+test_bad_copy (test_v17.F2FSInventory.test_bad_copy) ... ok
+test_bad_range (test_v17.F2FSInventory.test_bad_range) ... ok
+test_both_tables (test_v17.F2FSInventory.test_both_tables) ... ok
+test_cancel (test_v17.F2FSInventory.test_cancel) ... ok
+test_complete (test_v17.F2FSInventory.test_complete) ... ok
+test_installer (test_v17.F2FSInventory.test_installer) ... ok
+test_nat (test_v17.F2FSInventory.test_nat) ... ok
+test_report (test_v17.F2FSInventory.test_report) ... ok
+test_reserved (test_v17.F2FSInventory.test_reserved) ... ok
+test_short (test_v17.F2FSInventory.test_short) ... ok
+test_sit (test_v17.F2FSInventory.test_sit) ... ok
+test_crc_vector (test_v18.V18.test_crc_vector) ... ok
+test_equal_conflict (test_v18.V18.test_equal_conflict) ... ok
+test_fallback_corrupt_end (test_v18.V18.test_fallback_corrupt_end) ... ok
+test_half_range_conflict (test_v18.V18.test_half_range_conflict) ... ok
+test_invalid_count (test_v18.V18.test_invalid_count) ... ok
+test_invalid_crc (test_v18.V18.test_invalid_crc) ... ok
+test_large_nat_not_interpreted (test_v18.V18.test_large_nat_not_interpreted) ... ok
+test_payload_not_interpreted (test_v18.V18.test_payload_not_interpreted) ... ok
+test_real_full_playback (test_v18.V18.test_real_full_playback) ... ok
+test_report_hash (test_v18.V18.test_report_hash) ... ok
+test_select_newer (test_v18.V18.test_select_newer) ... ok
+test_wraparound (test_v18.V18.test_wraparound) ... ok
+test_cancel (test_v19.V19.test_cancel) ... ok
+test_combined_hash (test_v19.V19.test_combined_hash) ... ok
+test_installer (test_v19.V19.test_installer) ... ok
+test_integrated_split (test_v19.V19.test_integrated_split) ... ok
+test_missing_extra (test_v19.V19.test_missing_extra) ... ok
+test_modified (test_v19.V19.test_modified) ... ok
+test_modified_during_read (test_v19.V19.test_modified_during_read) ... ok
+test_nested_output_rejected (test_v19.V19.test_nested_output_rejected) ... ok
+test_one_open_each (test_v19.V19.test_one_open_each) ... ok
+test_report (test_v19.V19.test_report) ... ok
+test_traversal (test_v19.V19.test_traversal) ... ok
+test_verified (test_v19.V19.test_verified) ... ok
+test_health_bad_binary (test_v20.V20.test_health_bad_binary) ... ok
+test_health_empty_version (test_v20.V20.test_health_empty_version) ... ok
+test_health_ffmpeg_missing (test_v20.V20.test_health_ffmpeg_missing) ... ok
+test_health_no_path (test_v20.V20.test_health_no_path) ... ok
+test_health_pillow (test_v20.V20.test_health_pillow) ... ok
+test_health_unverified (test_v20.V20.test_health_unverified) ... ok
+test_health_version (test_v20.V20.test_health_version) ... ok
+test_installer (test_v20.V20.test_installer) ... ok
+test_repair_cancel (test_v20.V20.test_repair_cancel) ... ok
+test_repair_changed (test_v20.V20.test_repair_changed) ... ok
+test_repair_failure (test_v20.V20.test_repair_failure) ... ok
+test_repair_fallback (test_v20.V20.test_repair_fallback) ... ok
+test_repair_real (test_v20.V20.test_repair_real) ... ok
+test_repair_separate (test_v20.V20.test_repair_separate) ... ok
+test_dependency_counts (test_v21.V21.test_dependency_counts) ... ok
+test_failure_report (test_v21.V21.test_failure_report) ... ok
+test_no_video (test_v21.V21.test_no_video) ... ok
+test_nonzero_process (test_v21.V21.test_nonzero_process) ... ok
+test_packaging (test_v21.V21.test_packaging) ... ok
+test_report_json (test_v21.V21.test_report_json) ... ok
+test_sqlite (test_v21.V21.test_sqlite) ... ok
+test_video_real (test_v21.V21.test_video_real) ... ok
+test_cancel (test_v22.V22.test_cancel) ... ok
+test_changed (test_v22.V22.test_changed) ... ok
+test_extra_data (test_v22.V22.test_extra_data) ... ok
+test_link (test_v22.V22.test_link) ... ok
+test_match (test_v22.V22.test_match) ... ok
+test_mismatch (test_v22.V22.test_mismatch) ... ok
+test_no_digest (test_v22.V22.test_no_digest) ... ok
+test_no_full_copy_space_check (test_v22.V22.test_no_full_copy_space_check) ... ok
+test_segment_link (test_v22.V22.test_segment_link) ... ok
+test_truncated (test_v22.V22.test_truncated) ... ok
+test_version (test_v22.V22.test_version) ... ok
+test_effective_config_priority (test_v23.V23.test_effective_config_priority) ... ok
+test_exiftool_bad_mock (test_v23.V23.test_exiftool_bad_mock) ... ok
+test_exiftool_good_mock (test_v23.V23.test_exiftool_good_mock) ... ok
+test_exiftool_real (test_v23.V23.test_exiftool_real) ... skipped 'ExifTool no disponible'
+test_failure_not_pass (test_v23.V23.test_failure_not_pass) ... ok
+test_pipeline_real (test_v23.V23.test_pipeline_real) ... ok
+test_png_valid (test_v23.V23.test_png_valid) ... ok
+test_shared_config_persists (test_v23.V23.test_shared_config_persists) ... ok
+test_stale_shared_path_falls_back (test_v23.V23.test_stale_shared_path_falls_back) ... ok
+test_error_report (test_v24.V24.test_error_report) ... ok
+test_ewf_real (test_v24.V24.test_ewf_real) ... skipped 'Faltan herramientas EWF'
+test_ext_real (test_v24.V24.test_ext_real) ... skipped 'Faltan mke2fs/debugfs'
+test_f2fs_real (test_v24.V24.test_f2fs_real) ... skipped 'Falta mkfs.f2fs'
+test_fixture_omission (test_v24.V24.test_fixture_omission) ... ok
+test_no_overwrite (test_v24.V24.test_no_overwrite) ... ok
+test_packaging (test_v24.V24.test_packaging) ... ok
+test_release (test_v24.V24.test_release) ... ok
+test_release_json (test_v24.V24.test_release_json) ... ok
+test_cancel (test_v25.V25.test_cancel) ... ok
+test_copy_cap (test_v25.V25.test_copy_cap) ... ok
+test_installer_failure_continues (test_v25.V25.test_installer_failure_continues) ... ok
+test_installer_preserves_existing (test_v25.V25.test_installer_preserves_existing) ... ok
+test_lab_real_sqlite (test_v25.V25.test_lab_real_sqlite) ... ok
+test_no_sql_execution (test_v25.V25.test_no_sql_execution) ... ok
+test_packaging (test_v25.V25.test_packaging) ... ok
+test_real_recover_cli (test_v25.V25.test_real_recover_cli) ... skipped 'SQLite CLI no disponible'
+test_symlink (test_v25.V25.test_symlink) ... ok
+test_wal_copy_and_validation (test_v25.V25.test_wal_copy_and_validation) ... ok
+test_bitmap_corrupt (test_v26.V26.test_bitmap_corrupt) ... ok
+test_checked_plan (test_v26.V26.test_checked_plan) ... ok
+test_crc_known_vector (test_v26.V26.test_crc_known_vector) ... ok
+test_descriptor_corrupt (test_v26.V26.test_descriptor_corrupt) ... ok
+test_ewf_extended (test_v26.V26.test_ewf_extended) ... ok
+test_ewf_gap (test_v26.V26.test_ewf_gap) ... ok
+test_ewf_mixed (test_v26.V26.test_ewf_mixed) ... ok
+test_ewf_numeric_order (test_v26.V26.test_ewf_numeric_order) ... ok
+test_extent_tree_corrupt (test_v26.V26.test_extent_tree_corrupt) ... ok
+test_inode_corrupt (test_v26.V26.test_inode_corrupt) ... ok
+test_superblock_corrupt (test_v26.V26.test_superblock_corrupt) ... ok
+test_ewf_extended_gap (test_v27.V27.test_ewf_extended_gap) ... ok
+test_ewf_extended_gap_after_99 (test_v27.V27.test_ewf_extended_gap_after_99) ... ok
+test_ewf_unknown_suffix (test_v27.V27.test_ewf_unknown_suffix) ... ok
+test_ext4_real_library (test_v27.V27.test_ext4_real_library) ... ok
+test_sparse_allocated (test_v27.V27.test_sparse_allocated) ... ok
+test_sparse_unallocated_rejected (test_v27.V27.test_sparse_unallocated_rejected) ... ok
+test_sqlite_new_sidecar_detected (test_v27.V27.test_sqlite_new_sidecar_detected) ... ok
+test_sqlite_relative_paths (test_v27.V27.test_sqlite_relative_paths) ... ok
+test_batch_export (test_v28.V28.test_batch_export) ... ok
+test_batch_invalidated_source (test_v28.V28.test_batch_invalidated_source) ... ok
+test_batch_no_active_file (test_v28.V28.test_batch_no_active_file) ... ok
+test_batch_output_limit (test_v28.V28.test_batch_output_limit) ... ok
+test_batch_resume (test_v28.V28.test_batch_resume) ... ok
+test_batch_reused_blocks (test_v28.V28.test_batch_reused_blocks) ... ok
+test_ewf_hidden_segment (test_v28.V28.test_ewf_hidden_segment) ... ok
+test_ewf_new_segment (test_v28.V28.test_ewf_new_segment) ... ok
+test_ewf_unrelated_series (test_v28.V28.test_ewf_unrelated_series) ... ok
+test_install_marks_recover_failure (test_v28.V28.test_install_marks_recover_failure) ... ok
+test_install_marks_recover_success (test_v28.V28.test_install_marks_recover_success) ... ok
+test_sqlite_two_outputs (test_v28.V28.test_sqlite_two_outputs) ... ok
+test_acquisition_no_analysis (test_v29.Profiles.test_acquisition_no_analysis) ... /usr/lib/python3.13/json/encoder.py:263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f696545e6b0>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_audio_video_signature_filter (test_v29.Profiles.test_audio_video_signature_filter) ... ok
+test_cancel (test_v29.Profiles.test_cancel) ... ok
+test_consent (test_v29.Profiles.test_consent) ... ok
+test_copy_no_overwrite (test_v29.Profiles.test_copy_no_overwrite) ... ok
+test_documents_filter (test_v29.Profiles.test_documents_filter) ... ok
+test_ewf_copy_and_gap (test_v29.Profiles.test_ewf_copy_and_gap) ... ok
+test_folder_categories (test_v29.Profiles.test_folder_categories) ... ok
+test_no_recursive_output (test_v29.Profiles.test_no_recursive_output) ... ok
+test_photos_filter_before_limit (test_v29.Profiles.test_photos_filter_before_limit) ... ok
+test_raw_acquisition (test_v29.Profiles.test_raw_acquisition) ... ok
+test_sparse (test_v29.Profiles.test_sparse) ... ok
+test_split_acquisition_and_carve (test_v29.Profiles.test_split_acquisition_and_carve) ... ok
+test_sqlite_profile (test_v29.Profiles.test_sqlite_profile) ... ok
+test_usb_changed_transport (test_v29.Profiles.test_usb_changed_transport) ... ok
+test_usb_scope_partial (test_v29.Profiles.test_usb_scope_partial) ... ok
+test_acquisition_ewf_keeps_segment_names (test_v30.Projects.test_acquisition_ewf_keeps_segment_names) ... ok
+test_all_folder_catalog (test_v30.Projects.test_all_folder_catalog) ... ok
+test_catalog_no_export_before_selection (test_v30.Projects.test_catalog_no_export_before_selection) ... ok
+test_copy_project_folder (test_v30.Projects.test_copy_project_folder) ... ok
+test_error_case_blocks_export (test_v30.Projects.test_error_case_blocks_export) ... ok
+test_exclusive_session (test_v30.Projects.test_exclusive_session) ... ok
+test_export_acquisition_preserves_tree (test_v30.Projects.test_export_acquisition_preserves_tree) ... ok
+test_export_into_source_refused (test_v30.Projects.test_export_into_source_refused) ... ok
+test_export_into_workspace_refused (test_v30.Projects.test_export_into_workspace_refused) ... ok
+test_failed_state (test_v30.Projects.test_failed_state) ... ok
+test_filter_literal_percent (test_v30.Projects.test_filter_literal_percent) ... ok
+test_interrupted (test_v30.Projects.test_interrupted) ... ok
+test_named_format (test_v30.Projects.test_named_format) ... ok
+test_packaging (test_v30.Projects.test_packaging) ... ok
+test_persistent_event_history (test_v30.Projects.test_persistent_event_history) ... ok
+test_preview_and_extension_persist (test_v30.Projects.test_preview_and_extension_persist) ... ok
+test_reopen (test_v30.Projects.test_reopen) ... ok
+test_same_name_refused (test_v30.Projects.test_same_name_refused) ... ok
+test_selective_export (test_v30.Projects.test_selective_export) ... ok
+test_tampered_refused (test_v30.Projects.test_tampered_refused) ... ok
+test_windows_reserved (test_v30.Projects.test_windows_reserved) ... ok
+test_adb_path_quoting_and_scope (test_v31.ProjectAndAcquisition.test_adb_path_quoting_and_scope) ... ok
+test_adb_transport_changed (test_v31.ProjectAndAcquisition.test_adb_transport_changed) ... ok
+test_adb_unapproved (test_v31.ProjectAndAcquisition.test_adb_unapproved) ... ok
+test_backup_rejects_active (test_v31.ProjectAndAcquisition.test_backup_rejects_active) ... ok
+test_backup_restore (test_v31.ProjectAndAcquisition.test_backup_restore) ... ok
+test_bad_zip_path (test_v31.ProjectAndAcquisition.test_bad_zip_path) ... ok
+test_changed_origin_not_replaced (test_v31.ProjectAndAcquisition.test_changed_origin_not_replaced) ... ok
+test_cleanup_only_unverified_staging (test_v31.ProjectAndAcquisition.test_cleanup_only_unverified_staging) ... ok
+test_consent (test_v31.ProjectAndAcquisition.test_consent) ... ok
+test_disconnect_preserves_files (test_v31.ProjectAndAcquisition.test_disconnect_preserves_files) ... ok
+test_invalid_paths (test_v31.ProjectAndAcquisition.test_invalid_paths) ... ok
+test_package (test_v31.ProjectAndAcquisition.test_package) ... ok
+test_protected_android_scope (test_v31.ProjectAndAcquisition.test_protected_android_scope) ... ok
+test_recent (test_v31.ProjectAndAcquisition.test_recent) ... ok
+test_recover_prepared_checkpoint (test_v31.ProjectAndAcquisition.test_recover_prepared_checkpoint) ... ok
+test_resume_after_cancel (test_v31.ProjectAndAcquisition.test_resume_after_cancel) ... ok
+test_selective (test_v31.ProjectAndAcquisition.test_selective) ... ok
+test_snapshot_retention (test_v31.ProjectAndAcquisition.test_snapshot_retention) ... ok
+test_source_unchanged_and_hash (test_v31.ProjectAndAcquisition.test_source_unchanged_and_hash) ... ok
+test_space (test_v31.ProjectAndAcquisition.test_space) ... ok
+test_storage (test_v31.ProjectAndAcquisition.test_storage) ... ok
+test_unregistered_destination_not_overwritten (test_v31.ProjectAndAcquisition.test_unregistered_destination_not_overwritten) ... ok
+test_wrong_source_or_profile (test_v31.ProjectAndAcquisition.test_wrong_source_or_profile) ... ok
+test_changed_image_blocks_export (test_v32.RawCheckpoint.test_changed_image_blocks_export) ... ok
+test_raw_resume_no_duplicates (test_v32.RawCheckpoint.test_raw_resume_no_duplicates) ... ok
+test_split_signature_crosses_part_and_window (test_v32.RawCheckpoint.test_split_signature_crosses_part_and_window) ... ok
+test_bad_prefix_restarts (test_v32.V32.test_bad_prefix_restarts) ... ok
+test_catalog_repair (test_v32.V32.test_catalog_repair) ... ok
+test_diagnostic (test_v32.V32.test_diagnostic) ... ok
+test_encrypted_backup_roundtrip (test_v32.V32.test_encrypted_backup_roundtrip) ... ok
+test_package (test_v32.V32.test_package) ... ok
+test_repair_active_rejected (test_v32.V32.test_repair_active_rejected) ... ok
+test_repair_healthy_rejected (test_v32.V32.test_repair_healthy_rejected) ... ok
+test_resume_exact (test_v32.V32.test_resume_exact) ... ok
+test_tampered_no_output (test_v32.V32.test_tampered_no_output) ... ok
+test_wrong_password_no_output (test_v32.V32.test_wrong_password_no_output) ... ok
+test_assoc_exact (test_v33.HostChecks.test_assoc_exact) ... ok
+test_assoc_unexpected_args (test_v33.HostChecks.test_assoc_unexpected_args) ... ok
+test_package (test_v33.HostChecks.test_package) ... ok
+test_usb_fixture_local (test_v33.HostChecks.test_usb_fixture_local) ... ok
+test_usb_wrong_fixture_rejected (test_v33.HostChecks.test_usb_wrong_fixture_rejected) ... ok
+test_wpd_presence_not_access (test_v33.HostChecks.test_wpd_presence_not_access) ... ok
+test_changed_filter_rejected (test_v33.ProjectRecovery.test_changed_filter_rejected) ... ok
+test_filtered_profile_resumes (test_v33.ProjectRecovery.test_filtered_profile_resumes) ... ok
+test_rebuild_cancellation (test_v33.ProjectRecovery.test_rebuild_cancellation) ... ok
+test_rebuild_no_backup (test_v33.ProjectRecovery.test_rebuild_no_backup) ... ok
+test_rebuild_no_reports_preserves_original (test_v33.ProjectRecovery.test_rebuild_no_reports_preserves_original) ... ok
+test_rebuild_refuses_healthy (test_v33.ProjectRecovery.test_rebuild_refuses_healthy) ... ok
+test_rebuild_reject_tamper (test_v33.ProjectRecovery.test_rebuild_reject_tamper) ... ok
+test_authorization (test_v34.ResumeTests.test_authorization) ... ok
+test_ewf_missing_segment (test_v34.ResumeTests.test_ewf_missing_segment) ... ok
+test_ewf_modified_prefix (test_v34.ResumeTests.test_ewf_modified_prefix) ... ok
+test_ewf_modified_source (test_v34.ResumeTests.test_ewf_modified_source) ... ok
+test_ewf_repeat_completed (test_v34.ResumeTests.test_ewf_repeat_completed) ... ok
+test_ewf_resume_exact (test_v34.ResumeTests.test_ewf_resume_exact) ... ok
+test_ext_resume (test_v34.ResumeTests.test_ext_resume) ... ok
+test_f2_resume (test_v34.ResumeTests.test_f2_resume) ... ok
+test_installer (test_v34.ResumeTests.test_installer) ... ok
+test_inventory_changed_source (test_v34.ResumeTests.test_inventory_changed_source) ... ok
+test_project_ewf_resume (test_v34.ResumeTests.test_project_ewf_resume) ... ok
+test_changed_source (test_v34.SQLiteResume.test_changed_source) ... ok
+test_modified_stage (test_v34.SQLiteResume.test_modified_stage) ... ok
+test_resume_project_partial (test_v34.SQLiteResume.test_resume_project_partial) ... ok
+test_resume_stages (test_v34.SQLiteResume.test_resume_stages) ... ok
+test_bad_hash (test_v35.UpdateTests.test_bad_hash) ... ok
+test_bad_path (test_v35.UpdateTests.test_bad_path) ... ok
+test_corrupt_backup_rejected (test_v35.UpdateTests.test_corrupt_backup_rejected) ... ok
+test_installer (test_v35.UpdateTests.test_installer) ... ok
+test_interruption_recovery (test_v35.UpdateTests.test_interruption_recovery) ... ok
+test_lock (test_v35.UpdateTests.test_lock) ... ok
+test_no_downgrade (test_v35.UpdateTests.test_no_downgrade) ... ok
+test_preserve_unknown_program_file (test_v35.UpdateTests.test_preserve_unknown_program_file) ... ok
+test_rollback_on_smoke_failure (test_v35.UpdateTests.test_rollback_on_smoke_failure) ... ok
+test_symlink (test_v35.UpdateTests.test_symlink) ... ok
+test_update_restore (test_v35.UpdateTests.test_update_restore) ... ok
+test_digest_match_is_not_signature (test_v36.SecurityReview.test_digest_match_is_not_signature) ... ok
+test_digest_required (test_v36.SecurityReview.test_digest_required) ... ok
+test_exact_hosts (test_v36.SecurityReview.test_exact_hosts) ... ok
+test_packaging (test_v36.SecurityReview.test_packaging) ... ok
+test_passive_ignores_relative_path (test_v36.SecurityReview.test_passive_ignores_relative_path) ... ok
+test_passive_no_child_no_import (test_v36.SecurityReview.test_passive_no_child_no_import) ... ok
+test_redirect_blocks_unapproved_host_before_request (test_v36.SecurityReview.test_redirect_blocks_unapproved_host_before_request) ... ok
+test_reject_symlink (test_v36.SecurityReview.test_reject_symlink) ... ok
+test_setup_scripts_suspend (test_v36.SecurityReview.test_setup_scripts_suspend) ... ok
+test_update_rejects_bad_digest_before_execution (test_v36.SecurityReview.test_update_rejects_bad_digest_before_execution) ... ok
+test_update_uses_verified_snapshot (test_v36.SecurityReview.test_update_uses_verified_snapshot) ... ok
+test_launch_requires_complete_install (test_v37.ReviewedInstall.test_launch_requires_complete_install) ... ok
+test_launch_uses_running_interpreter_and_complete_copy (test_v37.ReviewedInstall.test_launch_uses_running_interpreter_and_complete_copy) ... ok
+test_no_approval_no_launch (test_v37.ReviewedInstall.test_no_approval_no_launch) ... ok
+test_register_without_execution (test_v37.ReviewedInstall.test_register_without_execution) ... ok
+test_reject_unapproved_and_wrong_tool (test_v37.ReviewedInstall.test_reject_unapproved_and_wrong_tool) ... ok
+test_batch_guard_and_package (test_v38.StartupDiagnostics.test_batch_guard_and_package) ... ok
+test_invalid_mode (test_v38.StartupDiagnostics.test_invalid_mode) ... ok
+test_missing_entry (test_v38.StartupDiagnostics.test_missing_entry) ... ok
+test_nonzero_exit (test_v38.StartupDiagnostics.test_nonzero_exit) ... ok
+test_success (test_v38.StartupDiagnostics.test_success) ... ok
+test_visible_failure (test_v38.StartupDiagnostics.test_visible_failure) ... ok
+test_all_install_routes (test_v39.SupervisedSetup.test_all_install_routes) ... ok
+test_existing_not_executed (test_v39.SupervisedSetup.test_existing_not_executed) ... ok
+test_explicit_consent (test_v39.SupervisedSetup.test_explicit_consent) ... ok
+test_failure_stops_batch (test_v39.SupervisedSetup.test_failure_stops_batch) ... ok
+test_package (test_v39.SupervisedSetup.test_package) ... ok
+test_wheel_match (test_v39.SupervisedSetup.test_wheel_match) ... ok
+test_wheel_rejections (test_v39.SupervisedSetup.test_wheel_rejections) ... ok
+test_altered_base (test_v40.SignedRuntime.test_altered_base) ... ok
+test_auto_setting (test_v40.SignedRuntime.test_auto_setting) ... ok
+test_bad_archive (test_v40.SignedRuntime.test_bad_archive) ... ok
+test_case_collision (test_v40.SignedRuntime.test_case_collision) ... ok
+test_changed_archive (test_v40.SignedRuntime.test_changed_archive) ... ok
+test_delta_and_activate (test_v40.SignedRuntime.test_delta_and_activate) ... ok
+test_extra_binary (test_v40.SignedRuntime.test_extra_binary) ... ok
+test_failed_check_preserves_original (test_v40.SignedRuntime.test_failed_check_preserves_original) ... ok
+test_full_fallback (test_v40.SignedRuntime.test_full_fallback) ... ok
+test_rollback_and_replay (test_v40.SignedRuntime.test_rollback_and_replay) ... ok
+test_signed_bad_paths (test_v40.SignedRuntime.test_signed_bad_paths) ... ok
+test_urls (test_v40.SignedRuntime.test_urls) ... ok
+test_wrong_key (test_v40.SignedRuntime.test_wrong_key) ... ok
+test_wrong_repo (test_v40.SignedRuntime.test_wrong_repo) ... ok
+test_wrong_signature (test_v40.SignedRuntime.test_wrong_signature) ... ok
+
+----------------------------------------------------------------------
+Ran 487 tests in 21.666s
+
+OK (skipped=5)
+EWF: 1 segmentos, 1 bytes lógicos.
+EWF: 1/1 bytes
+EWF: 1 segmentos, 20 bytes lógicos.
+Segmentos ensamblados y decodificados: 3
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+Se admite una copia MP4 de hasta 1 GiB.
+Segmentos válidos: 2; bytes omitidos: 40053
+Exportación terminada: candidato_residual_no_confirmado
+Asignación de bloques no coincide con el inodo; posible reutilización o metadatos inconsistentes.
+EXT4: 4 inodos examinados; 0 candidatos.
+Inventario terminado: parcial
+EXT4: 16 inodos examinados; 1 candidatos.
+Inventario terminado: completo
+Diagnóstico F2FS: parcial
+Diagnóstico F2FS: parcial
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 10 bytes lógicos.
+EWF: 10/10 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,193 bytes lógicos.
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes

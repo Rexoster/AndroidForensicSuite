@@ -1,0 +1,9 @@
+{
+  "prueba": "Dos archivos sintéticos de 128 MiB cada uno, Linux, caché no controlada",
+  "bytes": 268435456,
+  "lectura_anterior_por_etapa": 536870912,
+  "lectura_nueva_por_etapa": 268435456,
+  "segundos_anterior": 0.5,
+  "segundos_nueva": 0.402,
+  "hashes_identicos": true
+}

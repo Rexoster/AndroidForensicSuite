@@ -1,0 +1,55 @@
+/usr/lib/python3.13/json/encoder.py:263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f0f24c8e4d0>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f0f24c8ec50>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f0f24c8eb60>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/encoder.py:263: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f0f25436b60>
+  def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 472 tests in 19.075s
+
+OK (skipped=5)
+EWF: 1 segmentos, 1 bytes lógicos.
+EWF: 1/1 bytes
+EWF: 1 segmentos, 20 bytes lógicos.
+Segmentos ensamblados y decodificados: 3
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+EWF: 1 segmentos, 11 bytes lógicos.
+EWF: 11/11 bytes
+Se admite una copia MP4 de hasta 1 GiB.
+Segmentos válidos: 2; bytes omitidos: 40053
+Exportación terminada: candidato_residual_no_confirmado
+Asignación de bloques no coincide con el inodo; posible reutilización o metadatos inconsistentes.
+EXT4: 4 inodos examinados; 0 candidatos.
+Inventario terminado: parcial
+EXT4: 16 inodos examinados; 1 candidatos.
+Inventario terminado: completo
+Diagnóstico F2FS: parcial
+Diagnóstico F2FS: parcial
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 10 bytes lógicos.
+EWF: 10/10 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,192 bytes lógicos.
+EWF: 8,192/8,192 bytes
+EWF: 1 segmentos, 8,193 bytes lógicos.
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes
+EWF: 1 segmentos, 9 bytes lógicos.
+EWF: 9/9 bytes

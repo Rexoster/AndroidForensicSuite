@@ -1,0 +1,22 @@
+{
+  "tipo": "autoprueba_sintetica",
+  "sistema": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "resultados": {
+    "SQLite": {
+      "estado": "correcto",
+      "detalle": "SQLite: creación, escritura, lectura e integridad correctas.",
+      "segundos": 0.009
+    },
+    "FFmpeg + FFprobe": {
+      "estado": "correcto",
+      "detalle": "MP4 → MKV, 5/5 fotogramas decodificados, original intacto.",
+      "segundos": 0.322
+    },
+    "Pillow": {
+      "estado": "correcto",
+      "detalle": "Codificación y decodificación PNG local correctas.",
+      "segundos": 0.009
+    }
+  },
+  "nota": "No lee teléfonos ni casos; no certifica compatibilidad forense ni prueba E01, WinGet o FFplay."
+}

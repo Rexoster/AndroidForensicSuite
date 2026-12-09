@@ -1,0 +1,18 @@
+{
+  "actualizacion": {
+    "id": "2b93b8a8d6344bdb8cd52bb9b4c853fa",
+    "old": "0.34.0",
+    "new": "0.35.0",
+    "state": "committed"
+  },
+  "restauracion": {
+    "id": "2b93b8a8d6344bdb8cd52bb9b4c853fa",
+    "old": "0.34.0",
+    "new": "0.35.0",
+    "state": "rolled_back"
+  },
+  "archivos_datos_verificados": 6,
+  "preservados": true,
+  "entorno": "Linux / Python",
+  "pruebas_funcionales_reales": true
+}

@@ -1,0 +1,52 @@
+{
+  "tipo": "autoprueba_sintetica",
+  "sistema": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "resultados": {
+    "SQLite": {
+      "estado": "correcto",
+      "detalle": "SQLite: creación, escritura, lectura e integridad correctas.",
+      "segundos": 0.012
+    },
+    "Integridad RAW dividida": {
+      "estado": "correcto",
+      "detalle": "PNG entre dos partes: coincidencia exacta; alteración posterior detectada; origen intacto.",
+      "segundos": 0.006
+    },
+    "ExifTool": {
+      "estado": "omitido",
+      "detalle": "Dependencia no disponible.",
+      "segundos": 0.0
+    },
+    "FFmpeg + FFprobe": {
+      "estado": "correcto",
+      "detalle": "MP4 → MKV, 5/5 fotogramas decodificados, original intacto.",
+      "segundos": 0.375
+    },
+    "Pillow": {
+      "estado": "correcto",
+      "detalle": "Codificación y decodificación PNG local correctas.",
+      "segundos": 0.009
+    },
+    "EXT4 real": {
+      "estado": "omitido",
+      "detalle": "Dependencia no disponible.",
+      "segundos": 0.0
+    },
+    "F2FS real": {
+      "estado": "omitido",
+      "detalle": "Dependencia no disponible.",
+      "segundos": 0.0
+    },
+    "E01 real": {
+      "estado": "omitido",
+      "detalle": "Dependencia no disponible.",
+      "segundos": 0.0
+    },
+    "SQLite .recover real": {
+      "estado": "omitido",
+      "detalle": "Dependencia no disponible.",
+      "segundos": 0.0
+    }
+  },
+  "nota": "Solo usa archivos sintéticos temporales; no certifica compatibilidad forense; no prueba WinGet o FFplay; E01/EXT4/F2FS requieren herramientas de laboratorio. Las dependencias ausentes se omiten."
+}

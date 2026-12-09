@@ -1,0 +1,7 @@
+# Direct build/runtime dependencies. Binary wheels only. Transitive versions resolved by pip.
+PyInstaller==6.22.3
+Pillow==12.3.0
+libewf-python==20260924
+cryptography==51.0.1
+cffi==2.0.0
+pycparser==2.23

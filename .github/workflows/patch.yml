@@ -1,0 +1,48 @@
+name: Preparar parche de código para revisión
+on:
+  workflow_dispatch:
+    inputs:
+      patch_file:
+        description: Nombre de archivo .patch dentro de patches/
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: true
+      - name: Aplicar parche sin ejecutar el código modificado
+        env:
+          PATCH_FILE: ${{ inputs.patch_file }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PATCH_FILE" =~ ^[A-Za-z0-9_-]+\.patch$ ]] || exit 1
+          p="patches/$PATCH_FILE"
+          test -f "$p" && test ! -L "$p"
+          test "$(wc -c < "$p")" -le 5000000
+          git apply --check --index "$p"
+          git apply --index "$p"
+          # Only regular Python source, tests and markdown. No CI, secrets or executables.
+          python -I -S - <<'PY'
+          import re, subprocess
+          raw=subprocess.check_output(['git','diff','--cached','--no-renames','--name-only','-z']).decode().split('\0')
+          names=[n for n in raw if n]
+          assert names and all(re.fullmatch(r'(?:[A-Za-z][A-Za-z0-9_]*\.py|tests/test_[A-Za-z0-9_]+\.py|README\.md|SEGURIDAD\.md)',n) for n in names), 'Ruta no permitida'
+          for n in names:
+              x=subprocess.check_output(['git','ls-files','-s','--',n]).decode()
+              assert not x or x.startswith('100644 '), 'Solo archivos regulares'
+          PY
+          branch="review-patch/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'AFS patch review'
+          git config user.email 'afs-patch@users.noreply.github.com'
+          git commit -m 'Aplicar parche para revisión'
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Rama creada: $branch. Abre un Pull Request contra main y revisa antes de fusionar." >> "$GITHUB_STEP_SUMMARY"

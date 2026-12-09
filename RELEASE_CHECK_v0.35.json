@@ -1,0 +1,10 @@
+{
+  "estado": "correcto",
+  "version": "0.35.0",
+  "congelado": false,
+  "pruebas": {
+    "SQLite": "SQLite: creación, escritura, lectura e integridad correctas.",
+    "RAW dividido": "PNG entre dos partes: coincidencia exacta; alteración posterior detectada; origen intacto.",
+    "GUI": 24
+  }
+}

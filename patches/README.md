@@ -1,0 +1,1 @@
+Sube únicamente un archivo `.patch` de Git en esta carpeta. Desde Actions ejecuta «Preparar parche de código para revisión» e indica su nombre. Abre un Pull Request desde la rama generada. Nunca subas evidencias, contraseñas o claves. No se publican parches sin revisión.

@@ -1,0 +1,12 @@
+{
+  "estado": "correcto",
+  "version": "0.36.0",
+  "congelado": false,
+  "pruebas": {
+    "SQLite": "SQLite: creación, escritura, lectura e integridad correctas.",
+    "RAW dividido": "PNG entre dos partes: coincidencia exacta; alteración posterior detectada; origen intacto.",
+    "GUI": 24,
+    "inventario pasivo": 13,
+    "ventana actualizador": "abierta; SHA-256 independiente requerido"
+  }
+}
