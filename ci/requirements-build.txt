@@ -4,4 +4,4 @@ Pillow==12.3.0
 libewf-python==20260924
 cryptography==51.0.1
 cffi==2.0.0
-pycparser==2.23
+pycparser==3.12
