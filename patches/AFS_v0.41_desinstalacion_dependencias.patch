@@ -1,0 +1,412 @@
+diff --git a/README.md b/README.md
+index 4cd8a2d..1712616 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,6 @@
+-# Android Forensic Suite — GitHub v0.40.0
++# Android Forensic Suite — GitHub v0.41.0
++
++**0.41.0 — Desinstalación supervisada:** abre el centro de instalación, cierra la ventana principal de AFS y selecciona «Desinstalar seleccionada» o «Desinstalar propias». Solo se retiran paquetes WinGet identificados antes y después de una instalación nueva y archivos portátiles registrados con hashes. Si el paquete cambió, hay archivos adicionales o no se conoce su origen, la operación se bloquea. Las instalaciones anteriores (incluida 0.40), los módulos Python y los programas preexistentes no se adoptan automáticamente. Usa «Aplicaciones de Windows» para revisar manualmente instalaciones antiguas. Confirma que otros programas no necesitan la dependencia; no se puede detectar todo uso externo. No se modifica el instalador global ni se retiran dependencias al desinstalar AFS.
+ 
+ **Inicio:** [Guía GitHub](GUIA_GITHUB.md) · [Modelo de seguridad](SECURITY_GITHUB.md) · [Pruebas 0.40](RESULTADOS_PRUEBAS_v0.40.txt).
+ 
+diff --git a/app.py b/app.py
+index a97741a..3fd2014 100644
+--- a/app.py
++++ b/app.py
+@@ -36,14 +36,14 @@ from images import SplitImage
+ 
+ class App(tk.Tk):
+     def __init__(self):
+-        super().__init__(); self.title('Android Forensic Suite | 0.40'); self.geometry(f'1260x{min(800,self.winfo_screenheight()-60)}'); self.minsize(1000,640)
++        super().__init__(); self.title('Android Forensic Suite | 0.41'); self.geometry(f'1260x{min(800,self.winfo_screenheight()-60)}'); self.minsize(1000,640)
+         self.q=queue.Queue(); self.cancel=threading.Event(); self.busy=False; self.last=None
+         self.project=None; self.project_browser=None; self.resume_run_id=None; self.parts=[]; self.pipeline_tools={}; self.devices={}; self.scan_pending=False; self.device_choice=tk.StringVar(); self.ranges=tk.StringVar(); self.tool=tk.StringVar(value='photorec'); self.program=tk.StringVar(); self.offset=tk.StringVar(value='0'); self.inode_num=tk.StringVar(value=''); self.ext_offset=tk.StringVar(value='0'); self.f2fs_start=tk.StringVar(value='0'); self.f2fs_limit=tk.StringVar(value='4096'); self.scan_start=tk.StringVar(value='1'); self.scan_limit=tk.StringVar(value='2000000'); self.sector=tk.StringVar(value='512'); self.mode=tk.StringVar(value='profiles'); self.source=tk.StringVar(); self.output=tk.StringVar(value=str(Path.home()/'AFS_casos')); self.adb=tk.StringVar(value=''); self.serial=tk.StringVar(); self.max_mib=tk.StringVar(value='64'); self.max_hits=tk.StringVar(value='10000'); self.authorized=tk.BooleanVar(); self.sqlite=tk.BooleanVar(value=True)
+         self.installed_tools=dependencies.effective_config(); self.adb.set(self.installed_tools.get('adb','')); self.pipeline_tools={k:v for k,v in self.installed_tools.items() if k in ('tsk','photorec','aleapp','exiftool')}; self.program.set(self.installed_tools.get('photorec','')); self.last_tool_mode=None
+         theme.apply(self)
+         outer=ttk.Frame(self,padding=12); outer.pack(fill='both',expand=True)
+         header=ttk.Frame(outer);header.pack(fill='x',pady=(2,14))
+-        brand=ttk.Frame(header);brand.pack(side='left');ttk.Label(brand,text='AFS  /  LABORATORIO DIGITAL  •  V0.40',style='Kicker.TLabel').pack(anchor='w');ttk.Label(brand,text='Android Forensic Suite',style='Title.TLabel').pack(anchor='w')
++        brand=ttk.Frame(header);brand.pack(side='left');ttk.Label(brand,text='AFS  /  LABORATORIO DIGITAL  •  V0.41',style='Kicker.TLabel').pack(anchor='w');ttk.Label(brand,text='Android Forensic Suite',style='Title.TLabel').pack(anchor='w')
+         self.device_metric=tk.StringVar(value='—'); self.case_metric=tk.StringVar(value='Ninguno'); self.operation_metric=tk.StringVar(value='Listo')
+         right=ttk.Frame(header);right.pack(side='right',anchor='n');self.project_label=ttk.Label(right,text='Sin proyecto activo',style='Sub.TLabel');self.project_label.pack(anchor='e');ttk.Button(right,text='Gestionar proyectos',style='Accent.TButton',command=self.manage_projects).pack(anchor='e',pady=(6,0))
+         body=ttk.Frame(outer); body.pack(fill='both',expand=True)
+@@ -100,7 +100,7 @@ class App(tk.Tk):
+         self.progress=ttk.Progressbar(outer,mode='determinate',value=0); self.progress.pack(fill='x')
+         self.status=ttk.Label(outer,text='Listo. Selecciona una copia o un dispositivo autorizado.'); self.status.pack(anchor='w',pady=3)
+         logbox=ttk.Frame(outer); self.logbox=logbox; self.log_visible=False; self.logview=theme.log_widget(logbox,height=3,wrap='word',state='disabled',font=('Consolas',10)); self.logview.pack(side='left',fill='both',expand=True); bar=ttk.Scrollbar(logbox,command=self.logview.yview); bar.pack(side='right',fill='y'); self.logview.configure(yscrollcommand=bar.set)
+-        self.append('AFS 0.40 | Motor local inicializado.\nSelecciona un módulo y confirma la autorización para comenzar.'); self.adb.trace_add('write',self.reset_devices); self.source.trace_add('write',lambda *_:self.authorized.set(False)); self.update_mode(); self.after(100,self.poll);  self.protocol('WM_DELETE_WINDOW',self.close)
++        self.append('AFS 0.41 | Motor local inicializado.\nSelecciona un módulo y confirma la autorización para comenzar.'); self.adb.trace_add('write',self.reset_devices); self.source.trace_add('write',lambda *_:self.authorized.set(False)); self.update_mode(); self.after(100,self.poll);  self.protocol('WM_DELETE_WINDOW',self.close)
+     def manage_projects(self):
+         if self.can_switch():project_manager_ui.Manager(self)
+     def choose_mode(self,mode):
+diff --git a/dependencies.py b/dependencies.py
+index 6176e0c..d3f52fa 100644
+--- a/dependencies.py
++++ b/dependencies.py
+@@ -125,7 +125,7 @@ class TrustedRedirect(urllib.request.HTTPRedirectHandler):
+ def request(url):
+     from trust_review import check_url
+     check_url(url)
+-    response=urllib.request.build_opener(TrustedRedirect()).open(urllib.request.Request(url,headers={'User-Agent':'AndroidForensicSuite/0.40','Accept':'application/json, application/octet-stream'}),timeout=45)
++    response=urllib.request.build_opener(TrustedRedirect()).open(urllib.request.Request(url,headers={'User-Agent':'AndroidForensicSuite/0.41','Accept':'application/json, application/octet-stream'}),timeout=45)
+     try: check_url(response.geturl())
+     except Exception:
+         response.close();raise
+diff --git a/dependency_remove.py b/dependency_remove.py
+new file mode 100644
+index 0000000..1c6f437
+--- /dev/null
++++ b/dependency_remove.py
+@@ -0,0 +1,94 @@
++"""Conservative ownership ledger. Never infer ownership from a detected path."""
++import hashlib, json, os, re, stat, subprocess, sys
++from pathlib import Path
++from datetime import datetime, timezone
++import setup_core as C
++import dependencies as D
++import trust_review as T
++
++
++def ledger(base):
++    p=Path(base)/'dependencias_propias.json'
++    if not p.exists(): return {}
++    if not T.plain_path(p): raise ValueError('Registro de propiedad no regular.')
++    data=json.loads(p.read_text(encoding='utf-8'))
++    if not isinstance(data,dict): raise ValueError('Registro de propiedad inválido.')
++    return data
++
++
++def save(base,key,record):
++    data=ledger(base); data[key]=dict(record,fecha_utc=datetime.now(timezone.utc).isoformat())
++    C.save_config(Path(base)/'dependencias_propias.json',data)
++
++
++def winget_state(key,run=None):
++    from supervised_install import winget_command
++    exe=winget_command(key)[0]; pkg=C.PACKAGES[key][0]
++    result=(run or subprocess.run)([exe,'list','--id',pkg,'--exact','--source','winget','--disable-interactivity'],cwd=str(Path(os.environ['SystemRoot'])/'System32'),capture_output=True,check=False,shell=False,timeout=60)
++    if result.returncode & 0xffffffff == 0x8a150014: return None
++    if result.returncode!=0: raise RuntimeError('No se pudo comprobar el catálogo instalado de WinGet.')
++    # Store only exact package row, not localized headings or progress animation.
++    raw=result.stdout.decode('utf-8',errors='replace') if isinstance(result.stdout,bytes) else result.stdout
++    matches=[line.strip() for line in raw.splitlines() if pkg in line.split()]
++    if len(matches)!=1: raise RuntimeError('Identidad WinGet ambigua.')
++    return ' '.join(matches[0].split())
++
++
++def archive_root(base,key,path):
++    parent=Path(base).absolute()/'tools'/key; p=Path(path).absolute()
++    rel=p.relative_to(parent)
++    if not rel.parts or not re.fullmatch('[a-f0-9]{20}',rel.parts[0]): raise ValueError('Ruta no administrada.')
++    root=parent/rel.parts[0]
++    if not T.plain_path(root) or not root.is_dir(): raise ValueError('Ruta no regular.')
++    return root
++
++
++def snapshot(root):
++    result={}
++    for folder,dirs,files in os.walk(root,followlinks=False):
++        for name in dirs+files:
++            p=Path(folder)/name
++            if not C.is_plain(p): raise ValueError('Enlace o punto de reanálisis detectado.')
++            if name in dirs:
++                if not p.is_dir(): raise ValueError('Directorio no regular.')
++                continue
++            if not stat.S_ISREG(p.stat().st_mode) or p.stat().st_nlink!=1: raise ValueError('Archivo no regular o compartido.')
++            with p.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
++            result[p.relative_to(root).as_posix()]=digest
++    return result
++
++
++def record_archive(base,key,path,existing):
++    root=archive_root(base,key,path)
++    if root.name in existing: return
++    save(base,key,{'tipo':'archivo','ruta':str(root),'archivos':snapshot(root),'estado':'instalado'})
++
++
++def eligible(base,key):
++    r=ledger(base).get(key,{})
++    return r.get('estado')=='instalado' and ((key in C.PACKAGES and r.get('tipo')=='winget') or (key in D.ARCHIVES and r.get('tipo')=='archivo'))
++
++
++def remove(base,key,*,approved=False,run=None):
++    if not approved or not eligible(base,key): raise ValueError('Sin autorización o propiedad comprobada.')
++    r=ledger(base)[key]
++    if key=='java' and T.locate_passive('fqlite',D.effective_config(base),base): raise ValueError('Retira FQLite antes de Java.')
++    if r['tipo']=='winget':
++        from supervised_install import winget_command
++        if winget_state(key,run)!=r['identidad']: raise ValueError('El paquete cambió o no se encuentra; usa Aplicaciones instaladas de Windows.')
++        exe=winget_command(key)[0]; pkg=C.PACKAGES[key][0]
++        result=(run or subprocess.run)([exe,'uninstall','--id',pkg,'--exact','--source','winget','--interactive'],cwd=str(Path(os.environ['SystemRoot'])/'System32'),check=False,shell=False)
++        if result.returncode or winget_state(key,run) is not None: raise RuntimeError('Desinstalación no confirmada por WinGet.')
++    else:
++        root=archive_root(base,key,r['ruta'])
++        if snapshot(root)!=r['archivos']: raise ValueError('Contenido modificado o añadido; no se eliminará ningún archivo.')
++        # No recursive deletion. Remove only recorded files; empty directories only.
++        for name in r['archivos']:
++            p=root/name
++            if not T.plain_path(p): raise ValueError('Archivo cambió durante la operación.')
++            p.unlink()
++        for folder,dirs,files in os.walk(root,topdown=False,followlinks=False):
++            Path(folder).rmdir()
++    save(base,key,dict(r,estado='desinstalado'))
++    C.refresh_path()
++    return 'Desinstalación confirmada: '+key
+diff --git a/engine.py b/engine.py
+index 063dc8a..0a32373 100644
+--- a/engine.py
++++ b/engine.py
+@@ -6,7 +6,7 @@ import csv, hashlib, json, os, re, shutil, sqlite3, struct, subprocess, tempfile
+ from pathlib import Path
+ from datetime import datetime, timezone
+ 
+-VERSION = '0.40.0'
++VERSION = '0.41.0'
+ MIB = 1024 * 1024
+ SIGNATURES = {b'\xff\xd8\xff': 'jpg', b'\x89PNG\r\n\x1a\n': 'png', b'%PDF-': 'pdf', b'PK\x03\x04': 'zip', b'RIFF':'riff', b'GIF87a':'gif', b'GIF89a':'gif', b'ftyp':'mp4', b'\x1a\x45\xdf\xa3':'ebml', b'SQLite format 3\x00':'sqlite'}
+ MAGIC = re.compile(b'|'.join(re.escape(s) for s in SIGNATURES))
+diff --git a/setup_core.py b/setup_core.py
+index cd0925b..f2402e6 100644
+--- a/setup_core.py
++++ b/setup_core.py
+@@ -2,7 +2,7 @@
+ import json, os, shutil, subprocess, sys, tempfile
+ from pathlib import Path
+ 
+-VERSION = '0.40'
++VERSION = '0.41'
+ PACKAGES = {
+     'sqlitecli': ('SQLite.SQLite', ('sqlite3.exe',)),
+     'java': ('EclipseAdoptium.Temurin.21.JRE', ('java.exe',)),
+@@ -17,7 +17,7 @@ MANUAL = {
+     'fqlite': ('FQLite', 'https://github.com/pawlaszczyk/fqlite/releases'),
+     'pyewf': ('libewf / pyewf', 'https://github.com/libyal/libewf'),
+ }
+-FILES = ('runtime_update.py','runtime_update_ui.py','release_identity.py','launcher.py','supervised_install.py','startup_checked.py','Arranque_Windows.bat','trust_review.py','SEGURIDAD.md','updater.py','update_ui.py','Actualizar.bat','sqlite_resume.py','ewf_resume.py','inventory_resume.py','windows_checks.py','usb_validation.py','Instalar_cifrado.bat','raw_resume.py','protected_backup.py','catalog_repair.py','acquisition_resume.py','project_tools.py','project_manager_ui.py','projects.py','project_ui.py','profiles.py','sqlite_lab.py','install_all.py','fixture_checks.py','release_check.py','Validar_Release_Windows.ps1','local_selftest.py','Autoprueba.bat','dependency_health.py','case_verify.py','f2fs_inventory.py','ext_scan.py','ext_recovery.py','mp4_prefix.py','sqlite_snapshot.py','Instalador_Windows.iss','Compilar_Setup.bat','fs_metadata.py','fragment_lab.py','case_stats.py','stats_view.py','frame_lab.py','thumbnail_grid.py','video_lab.py','multimedia.py','gallery.py','dependencies.py','theme.py','app.py','advanced.py','automatic.py','diagnostico.py','engine.py','evidence.py','ewf.py','formats.py','images.py','partitions.py','pipeline.py','recovery.py','sparse.py','sqlite_history.py','setup_core.py','setup_gui.py','README.md','Iniciar.bat','Probar.bat','Verificar_Windows.bat','Compilar_EXE.bat','Instalar.bat','LICENSES.md','RESULTADOS_PRUEBAS.txt')
++FILES = ('dependency_remove.py','runtime_update.py','runtime_update_ui.py','release_identity.py','launcher.py','supervised_install.py','startup_checked.py','Arranque_Windows.bat','trust_review.py','SEGURIDAD.md','updater.py','update_ui.py','Actualizar.bat','sqlite_resume.py','ewf_resume.py','inventory_resume.py','windows_checks.py','usb_validation.py','Instalar_cifrado.bat','raw_resume.py','protected_backup.py','catalog_repair.py','acquisition_resume.py','project_tools.py','project_manager_ui.py','projects.py','project_ui.py','profiles.py','sqlite_lab.py','install_all.py','fixture_checks.py','release_check.py','Validar_Release_Windows.ps1','local_selftest.py','Autoprueba.bat','dependency_health.py','case_verify.py','f2fs_inventory.py','ext_scan.py','ext_recovery.py','mp4_prefix.py','sqlite_snapshot.py','Instalador_Windows.iss','Compilar_Setup.bat','fs_metadata.py','fragment_lab.py','case_stats.py','stats_view.py','frame_lab.py','thumbnail_grid.py','video_lab.py','multimedia.py','gallery.py','dependencies.py','theme.py','app.py','advanced.py','automatic.py','diagnostico.py','engine.py','evidence.py','ewf.py','formats.py','images.py','partitions.py','pipeline.py','recovery.py','sparse.py','sqlite_history.py','setup_core.py','setup_gui.py','README.md','Iniciar.bat','Probar.bat','Verificar_Windows.bat','Compilar_EXE.bat','Instalar.bat','LICENSES.md','RESULTADOS_PRUEBAS.txt')
+ 
+ def command(key):
+     pkg=PACKAGES[key][0]
+diff --git a/setup_gui.py b/setup_gui.py
+index 1a880f6..702400a 100644
+--- a/setup_gui.py
++++ b/setup_gui.py
+@@ -8,10 +8,13 @@ import trust_review as trust
+ import dependencies as dep
+ import theme
+ import supervised_install as installer
++import dependency_remove as removal
++import updater
++import runtime_update
+ 
+ class Setup(tk.Tk):
+     def __init__(self):
+-        super().__init__(); theme.apply(self); self.title('AFS | Centro de instalación 0.40 - instalación supervisada'); self.geometry('1040x660'); self.minsize(820,540)
++        super().__init__(); theme.apply(self); self.title('AFS | Centro de instalación 0.41 - instalación supervisada'); self.geometry('1040x660'); self.minsize(820,540)
+         self.config=dep.effective_config(); self.install_dir=Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent; self.reviews=[]; self.results={}; self.q=queue.Queue(); self.busy=False
+         pane=ttk.Frame(self,padding=20);pane.pack(fill='both',expand=True)
+         ttk.Label(pane,text='Centro de confianza e instalación',style='Title.TLabel').pack(anchor='w')
+@@ -27,8 +30,40 @@ class Setup(tk.Tk):
+         ttk.Button(actions,text='Configurar motor revisado',command=self.configure_tool).pack(side='left')
+         ttk.Button(actions,text='Instalar copia local',command=self.copy_program).pack(side='right',padx=(6,0))
+         ttk.Button(actions,text='Abrir programa',style='Accent.TButton',command=self.open_program).pack(side='right')
++        removebar=ttk.Frame(pane);removebar.pack(fill='x',pady=(8,0))
++        ttk.Button(removebar,text='Desinstalar seleccionada',command=self.remove_selected).pack(side='left',padx=(0,6))
++        ttk.Button(removebar,text='Desinstalar propias',command=self.remove_all).pack(side='left',padx=(0,6))
++        ttk.Button(removebar,text='Aplicaciones de Windows',command=self.windows_apps).pack(side='left')
+         self.destination=tk.StringVar(value=str(self.install_dir));ttk.Label(pane,textvariable=self.destination,wraplength=900).pack(anchor='w',pady=(8,0))
+         self.after(100,self.poll);self.after_idle(self.detect);self.protocol('WM_DELETE_WINDOW',self.close_setup)
++    def windows_apps(self):
++        if self.busy:return
++        if sys.platform=='win32':
++            import os
++            os.startfile('ms-settings:appsfeatures')
++    def remove_selected(self):
++        k=self.selected()
++        if k:self.remove_keys([k])
++    def remove_all(self):
++        self.remove_keys(list(reversed(installer.ORDER)))
++    def remove_keys(self,keys):
++        if self.busy:return
++        base=dep.base_dir()
++        try: keys=[k for k in keys if removal.eligible(base,k)]
++        except Exception as exc:messagebox.showerror('Propiedad',str(exc),parent=self);return
++        if not keys:
++            messagebox.showinfo('Desinstalación','No hay propiedad comprobada. Las instalaciones anteriores a este registro y los módulos Python se protegen. Puedes revisarlas en Aplicaciones de Windows.',parent=self);return
++        if not messagebox.askyesno('Desinstalar dependencias','Cierra la ventana principal de AFS y cualquier otro programa que utilice estas herramientas. Pueden ser compartidas con otros programas. Confirma que no las necesitan y autoriza retirar:\n'+ '\n'.join(trust.SOURCES[k][0] for k in keys),parent=self):return
++        self.busy=True;self.status.set('Desinstalación supervisada…')
++        def work():
++            try:
++                root=runtime_update.layout() if getattr(sys,'frozen',False) else self.install_dir
++                with updater.program_lock(root or self.install_dir):
++                    for k in keys:
++                        self.q.put(('progress',removal.remove(base,k,approved=True)))
++                self.q.put(('removed',))
++            except Exception as exc:self.q.put(('remove_error',str(exc)))
++        threading.Thread(target=work,daemon=True).start()
+     def close_setup(self):
+         if self.busy:messagebox.showinfo('Operación activa','Finaliza el instalador externo o espera a que termine la operación.',parent=self);return
+         self.destroy()
+@@ -41,13 +76,15 @@ class Setup(tk.Tk):
+         if sys.platform!='win32':messagebox.showinfo('Windows','El instalador integral está destinado a Windows.',parent=self);return
+         keys=list(keys or installer.ORDER)
+         names='\n'.join(trust.SOURCES[k][0] for k in keys)
+-        if not messagebox.askyesno('Instalación supervisada','Se conservarán los componentes localizados sin ejecutarlos. Los faltantes se instalarán desde WinGet, GitHub o PyPI, según corresponda. WinGet puede pedir confirmaciones adicionales. No continúes si Norton mantiene una alerta o la revisión independiente está pendiente.\n\n'+names+'\n\n¿Confirmas la revisión de seguridad y autorizas la instalación?',parent=self):return
++        if not messagebox.askyesno('Instalación supervisada','Cierra la ventana principal de AFS antes de instalar. Se conservarán los componentes localizados sin ejecutarlos. Los faltantes se instalarán desde WinGet, GitHub o PyPI, según corresponda. WinGet puede pedir confirmaciones adicionales. No continúes si Norton mantiene una alerta o la revisión independiente está pendiente.\n\n'+names+'\n\n¿Confirmas la revisión de seguridad y autorizas la instalación?',parent=self):return
+         self.busy=True;self.status.set('Instalación supervisada en curso. Consulta también la consola.')
+         def work():
+             try:
+                 def log(msg):
+                     self.q.put(('progress',msg))
+-                config,report=installer.execute(keys,self.config,dep.base_dir(),log,approved=True)
++                root=runtime_update.layout() if getattr(sys,'frozen',False) else self.install_dir
++                with updater.program_lock(root or self.install_dir):
++                    config,report=installer.execute(keys,self.config,dep.base_dir(),log,approved=True)
+                 self.q.put(('installed',config,report))
+             except Exception as exc:self.q.put(exc)
+         threading.Thread(target=work,daemon=True).start()
+@@ -67,6 +104,11 @@ class Setup(tk.Tk):
+         except queue.Empty:r=None
+         if isinstance(r,tuple) and r[0]=='progress':
+             self.status.set(r[1]);self.after(100,self.poll);return
++        if isinstance(r,tuple) and r[0] in ('removed','remove_error'):
++            self.busy=False
++            if r[0]=='remove_error':messagebox.showerror('Desinstalación interrumpida',r[1],parent=self)
++            else:messagebox.showinfo('Desinstalación','Operación confirmada.',parent=self)
++            self.config=dep.effective_config();self.detect();self.after(100,self.poll);return
+         if isinstance(r,tuple) and r[0]=='installed':
+             _,self.config,report=r;self.busy=False
+             self.status.set('Informe: '+str(dep.base_dir()/'ultima_instalacion.json'))
+@@ -78,7 +120,10 @@ class Setup(tk.Tk):
+             if isinstance(r,Exception):self.status.set(str(r))
+             else:
+                 self.results=r; self.table.delete(*self.table.get_children())
+-                for k,v in r.items():self.table.insert('','end',iid=k,values=(trust.SOURCES[k][0],v['estado'],v['ruta']))
++                for k,v in r.items():
++                    try: owned=removal.eligible(dep.base_dir(),k)
++                    except Exception: owned=False
++                    self.table.insert('','end',iid=k,values=(trust.SOURCES[k][0],v['estado']+(' | propia' if owned else ' | protegida'),v['ruta']))
+                 self.status.set('Inventario terminado. Localizado no significa auténtico ni verificado.')
+         self.after(100,self.poll)
+     def source(self):
+diff --git a/supervised_install.py b/supervised_install.py
+index bda1158..f7440c4 100644
+--- a/supervised_install.py
++++ b/supervised_install.py
+@@ -5,6 +5,7 @@ from datetime import datetime, timezone
+ import setup_core as C
+ import dependencies as D
+ import trust_review as T
++import dependency_remove as R
+ 
+ ORDER=('java','sqlitecli','adb','photorec','ffprobe','exiftool','tsk','aleapp','fqlite','pyewf','pillow','crypto')
+ PYPI={'pyewf':(('libewf-python','20260924'),),'pillow':(('Pillow','13.0.0'),),'crypto':(('cryptography','46.0.7'),('cffi','2.0.0'),('pycparser','2.23'))}
+@@ -18,7 +19,7 @@ def winget_command(key):
+     return [str(path),*C.command(key)[1:]]
+ 
+ def install_winget(key,log,run=None):
+-    args=winget_command(key)
++    args=[*winget_command(key),'--no-upgrade']
+     log('WinGet interactivo: '+C.PACKAGES[key][0]+' (versión resuelta por el catálogo).')
+     system=Path(os.environ['SystemRoot'])/'System32'
+     result=(run or subprocess.run)(args,cwd=str(system),check=False,shell=False)
+@@ -80,11 +81,23 @@ def execute(selected,config,base,log=print,progress=lambda n:None,*,approved=Fal
+         else:
+             try:
+                 log('Instalando: '+T.SOURCES[key][0]); receipt=[]
+-                if key in C.PACKAGES:install_winget(key,log)
++                if key in C.PACKAGES:
++                    prior='desconocido'
++                    try: prior=R.winget_state(key)
++                    except Exception as exc: log('Propiedad no comprobable: '+str(exc))
++                    install_winget(key,log)
++                    if prior is None:
++                        try:
++                            identity=R.winget_state(key)
++                            if identity: R.save(base,key,{'tipo':'winget','identidad':identity,'estado':'instalado'})
++                        except Exception as exc: log('No se registró propiedad: '+str(exc))
+                 elif key in D.ARCHIVES:
++                    existing={p.name for p in (base/'tools'/key).glob('*')}
+                     path=D.install_archive(key,base,log)
+                     if not path:raise RuntimeError('Archivo instalado no localizado.')
+                     config[key]=path
++                    try: R.record_archive(base,key,path,existing)
++                    except Exception as exc: log('No se registró propiedad: '+str(exc))
+                 else:receipt=install_wheels(key,log)
+                 path=T.locate_passive(key,config,base)
+                 # Metadata for a freshly created user-site may require restart.
+diff --git a/tests/test_v22.py b/tests/test_v22.py
+index 5dca407..a4345c1 100644
+--- a/tests/test_v22.py
++++ b/tests/test_v22.py
+@@ -51,4 +51,4 @@ class V22(unittest.TestCase):
+         except OSError:self.skipTest('symlink not allowed')
+         b=self.backend();b.paths.append(link)
+         with self.assertRaises(ValueError):ewf.verify(self.src,self.out,backend=b)
+-    def test_version(self):self.assertEqual(engine.VERSION,'0.40.0');self.assertEqual(setup_core.VERSION,'0.40');self.assertIn('ewf.py',setup_core.FILES)
++    def test_version(self):self.assertEqual(engine.VERSION,'0.41.0');self.assertEqual(setup_core.VERSION,'0.41');self.assertIn('ewf.py',setup_core.FILES)
+diff --git a/tests/test_v24.py b/tests/test_v24.py
+index 5a6e5d4..6697435 100644
+--- a/tests/test_v24.py
++++ b/tests/test_v24.py
+@@ -7,7 +7,7 @@ class V24(unittest.TestCase):
+     def setUp(self):
+         t=tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.root=Path(t.name)
+     def test_release(self):
+-        r=R.run(); self.assertEqual(r['estado'],'correcto');self.assertIn('RAW dividido',r['pruebas']);self.assertEqual(r['version'],'0.40.0')
++        r=R.run(); self.assertEqual(r['estado'],'correcto');self.assertIn('RAW dividido',r['pruebas']);self.assertEqual(r['version'],'0.41.0')
+     def test_release_json(self):
+         p=self.root/'out.json';self.assertEqual(R.main(['--release-check',str(p)]),0); self.assertEqual(json.loads(p.read_text())['estado'],'correcto')
+     def test_no_overwrite(self):
+diff --git a/tests/test_v41.py b/tests/test_v41.py
+new file mode 100644
+index 0000000..f1b6ccb
+--- /dev/null
++++ b/tests/test_v41.py
+@@ -0,0 +1,45 @@
++import tempfile, unittest
++from pathlib import Path
++from unittest.mock import patch
++import dependency_remove as R
++import setup_core as C
++
++class Ownership(unittest.TestCase):
++    def setUp(self):
++        t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.base=Path(t.name).resolve()
++        self.root=self.base/'tools'/'fqlite'/('a'*20);self.root.mkdir(parents=True)
++        self.jar=self.root/'fqlite-headless-5.jar';self.jar.write_bytes(b'test')
++    def record(self):R.record_archive(self.base,'fqlite',self.jar,set())
++    def test_preexisting(self):
++        R.record_archive(self.base,'fqlite',self.jar,{self.root.name})
++        self.assertFalse(R.eligible(self.base,'fqlite'))
++        with self.assertRaises(ValueError):R.remove(self.base,'fqlite',approved=True)
++        self.assertTrue(self.jar.exists())
++    def test_remove_owned(self):
++        self.record();other=self.base/'case.raw';other.write_bytes(b'evidence')
++        self.assertTrue(R.eligible(self.base,'fqlite'))
++        R.remove(self.base,'fqlite',approved=True)
++        self.assertFalse(self.root.exists());self.assertEqual(other.read_bytes(),b'evidence');self.assertFalse(R.eligible(self.base,'fqlite'))
++    def test_changed_file(self):
++        self.record();self.jar.write_bytes(b'new')
++        with self.assertRaises(ValueError):R.remove(self.base,'fqlite',approved=True)
++        self.assertTrue(self.jar.exists())
++    def test_added_file(self):
++        self.record();(self.root/'user.txt').write_bytes(b'user')
++        with self.assertRaises(ValueError):R.remove(self.base,'fqlite',approved=True)
++        self.assertTrue(self.jar.exists())
++    def test_cancel(self):
++        self.record()
++        with self.assertRaises(ValueError):R.remove(self.base,'fqlite')
++        self.assertTrue(self.jar.exists())
++    def test_external_path(self):
++        with self.assertRaises(ValueError):R.record_archive(self.base,'fqlite',self.base/'elsewhere',set())
++    def test_changed_winget(self):
++        R.save(self.base,'adb',{'tipo':'winget','identidad':'old','estado':'instalado'})
++        with patch.object(R,'winget_state',return_value='new'),patch('subprocess.run') as run:
++            with self.assertRaises(ValueError):R.remove(self.base,'adb',approved=True)
++            run.assert_not_called()
++    def test_python_protected(self):
++        R.save(self.base,'pillow',{'tipo':'winget','estado':'instalado'})
++        self.assertFalse(R.eligible(self.base,'pillow'))
++    def test_packaged(self):self.assertIn('dependency_remove.py',C.FILES)
