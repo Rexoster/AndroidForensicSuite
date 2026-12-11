@@ -6,7 +6,7 @@ import csv, hashlib, json, os, re, shutil, sqlite3, struct, subprocess, tempfile
 from pathlib import Path
 from datetime import datetime, timezone
 
-VERSION = '0.40.0'
+VERSION = '0.41.0'
 MIB = 1024 * 1024
 SIGNATURES = {b'\xff\xd8\xff': 'jpg', b'\x89PNG\r\n\x1a\n': 'png', b'%PDF-': 'pdf', b'PK\x03\x04': 'zip', b'RIFF':'riff', b'GIF87a':'gif', b'GIF89a':'gif', b'ftyp':'mp4', b'\x1a\x45\xdf\xa3':'ebml', b'SQLite format 3\x00':'sqlite'}
 MAGIC = re.compile(b'|'.join(re.escape(s) for s in SIGNATURES))

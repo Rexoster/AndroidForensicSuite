@@ -7,7 +7,7 @@ class V24(unittest.TestCase):
     def setUp(self):
         t=tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.root=Path(t.name)
     def test_release(self):
-        r=R.run(); self.assertEqual(r['estado'],'correcto');self.assertIn('RAW dividido',r['pruebas']);self.assertEqual(r['version'],'0.40.0')
+        r=R.run(); self.assertEqual(r['estado'],'correcto');self.assertIn('RAW dividido',r['pruebas']);self.assertEqual(r['version'],'0.41.0')
     def test_release_json(self):
         p=self.root/'out.json';self.assertEqual(R.main(['--release-check',str(p)]),0); self.assertEqual(json.loads(p.read_text())['estado'],'correcto')
     def test_no_overwrite(self):

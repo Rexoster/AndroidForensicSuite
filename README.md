@@ -1,4 +1,6 @@
-# Android Forensic Suite — GitHub v0.40.0
+# Android Forensic Suite — GitHub v0.41.0
+
+**0.41.0 — Desinstalación supervisada:** abre el centro de instalación, cierra la ventana principal de AFS y selecciona «Desinstalar seleccionada» o «Desinstalar propias». Solo se retiran paquetes WinGet identificados antes y después de una instalación nueva y archivos portátiles registrados con hashes. Si el paquete cambió, hay archivos adicionales o no se conoce su origen, la operación se bloquea. Las instalaciones anteriores (incluida 0.40), los módulos Python y los programas preexistentes no se adoptan automáticamente. Usa «Aplicaciones de Windows» para revisar manualmente instalaciones antiguas. Confirma que otros programas no necesitan la dependencia; no se puede detectar todo uso externo. No se modifica el instalador global ni se retiran dependencias al desinstalar AFS.
 
 **Inicio:** [Guía GitHub](GUIA_GITHUB.md) · [Modelo de seguridad](SECURITY_GITHUB.md) · [Pruebas 0.40](RESULTADOS_PRUEBAS_v0.40.txt).
 

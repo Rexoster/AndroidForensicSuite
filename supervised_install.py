@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import setup_core as C
 import dependencies as D
 import trust_review as T
+import dependency_remove as R
 
 ORDER=('java','sqlitecli','adb','photorec','ffprobe','exiftool','tsk','aleapp','fqlite','pyewf','pillow','crypto')
 PYPI={'pyewf':(('libewf-python','20260924'),),'pillow':(('Pillow','13.0.0'),),'crypto':(('cryptography','46.0.7'),('cffi','2.0.0'),('pycparser','2.23'))}
@@ -18,7 +19,7 @@ def winget_command(key):
     return [str(path),*C.command(key)[1:]]
 
 def install_winget(key,log,run=None):
-    args=winget_command(key)
+    args=[*winget_command(key),'--no-upgrade']
     log('WinGet interactivo: '+C.PACKAGES[key][0]+' (versión resuelta por el catálogo).')
     system=Path(os.environ['SystemRoot'])/'System32'
     result=(run or subprocess.run)(args,cwd=str(system),check=False,shell=False)
@@ -80,11 +81,23 @@ def execute(selected,config,base,log=print,progress=lambda n:None,*,approved=Fal
         else:
             try:
                 log('Instalando: '+T.SOURCES[key][0]); receipt=[]
-                if key in C.PACKAGES:install_winget(key,log)
+                if key in C.PACKAGES:
+                    prior='desconocido'
+                    try: prior=R.winget_state(key)
+                    except Exception as exc: log('Propiedad no comprobable: '+str(exc))
+                    install_winget(key,log)
+                    if prior is None:
+                        try:
+                            identity=R.winget_state(key)
+                            if identity: R.save(base,key,{'tipo':'winget','identidad':identity,'estado':'instalado'})
+                        except Exception as exc: log('No se registró propiedad: '+str(exc))
                 elif key in D.ARCHIVES:
+                    existing={p.name for p in (base/'tools'/key).glob('*')}
                     path=D.install_archive(key,base,log)
                     if not path:raise RuntimeError('Archivo instalado no localizado.')
                     config[key]=path
+                    try: R.record_archive(base,key,path,existing)
+                    except Exception as exc: log('No se registró propiedad: '+str(exc))
                 else:receipt=install_wheels(key,log)
                 path=T.locate_passive(key,config,base)
                 # Metadata for a freshly created user-site may require restart.
