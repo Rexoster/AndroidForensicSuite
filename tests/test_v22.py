@@ -51,4 +51,4 @@ class V22(unittest.TestCase):
         except OSError:self.skipTest('symlink not allowed')
         b=self.backend();b.paths.append(link)
         with self.assertRaises(ValueError):ewf.verify(self.src,self.out,backend=b)
-    def test_version(self):self.assertEqual(engine.VERSION,'0.40.0');self.assertEqual(setup_core.VERSION,'0.40');self.assertIn('ewf.py',setup_core.FILES)
+    def test_version(self):self.assertEqual(engine.VERSION,'0.41.0');self.assertEqual(setup_core.VERSION,'0.41');self.assertIn('ewf.py',setup_core.FILES)

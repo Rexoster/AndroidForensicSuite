@@ -125,7 +125,7 @@ class TrustedRedirect(urllib.request.HTTPRedirectHandler):
 def request(url):
     from trust_review import check_url
     check_url(url)
-    response=urllib.request.build_opener(TrustedRedirect()).open(urllib.request.Request(url,headers={'User-Agent':'AndroidForensicSuite/0.40','Accept':'application/json, application/octet-stream'}),timeout=45)
+    response=urllib.request.build_opener(TrustedRedirect()).open(urllib.request.Request(url,headers={'User-Agent':'AndroidForensicSuite/0.41','Accept':'application/json, application/octet-stream'}),timeout=45)
     try: check_url(response.geturl())
     except Exception:
         response.close();raise

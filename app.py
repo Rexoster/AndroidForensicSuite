@@ -36,14 +36,14 @@ from images import SplitImage
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('Android Forensic Suite | 0.40'); self.geometry(f'1260x{min(800,self.winfo_screenheight()-60)}'); self.minsize(1000,640)
+        super().__init__(); self.title('Android Forensic Suite | 0.41'); self.geometry(f'1260x{min(800,self.winfo_screenheight()-60)}'); self.minsize(1000,640)
         self.q=queue.Queue(); self.cancel=threading.Event(); self.busy=False; self.last=None
         self.project=None; self.project_browser=None; self.resume_run_id=None; self.parts=[]; self.pipeline_tools={}; self.devices={}; self.scan_pending=False; self.device_choice=tk.StringVar(); self.ranges=tk.StringVar(); self.tool=tk.StringVar(value='photorec'); self.program=tk.StringVar(); self.offset=tk.StringVar(value='0'); self.inode_num=tk.StringVar(value=''); self.ext_offset=tk.StringVar(value='0'); self.f2fs_start=tk.StringVar(value='0'); self.f2fs_limit=tk.StringVar(value='4096'); self.scan_start=tk.StringVar(value='1'); self.scan_limit=tk.StringVar(value='2000000'); self.sector=tk.StringVar(value='512'); self.mode=tk.StringVar(value='profiles'); self.source=tk.StringVar(); self.output=tk.StringVar(value=str(Path.home()/'AFS_casos')); self.adb=tk.StringVar(value=''); self.serial=tk.StringVar(); self.max_mib=tk.StringVar(value='64'); self.max_hits=tk.StringVar(value='10000'); self.authorized=tk.BooleanVar(); self.sqlite=tk.BooleanVar(value=True)
         self.installed_tools=dependencies.effective_config(); self.adb.set(self.installed_tools.get('adb','')); self.pipeline_tools={k:v for k,v in self.installed_tools.items() if k in ('tsk','photorec','aleapp','exiftool')}; self.program.set(self.installed_tools.get('photorec','')); self.last_tool_mode=None
         theme.apply(self)
         outer=ttk.Frame(self,padding=12); outer.pack(fill='both',expand=True)
         header=ttk.Frame(outer);header.pack(fill='x',pady=(2,14))
-        brand=ttk.Frame(header);brand.pack(side='left');ttk.Label(brand,text='AFS  /  LABORATORIO DIGITAL  •  V0.40',style='Kicker.TLabel').pack(anchor='w');ttk.Label(brand,text='Android Forensic Suite',style='Title.TLabel').pack(anchor='w')
+        brand=ttk.Frame(header);brand.pack(side='left');ttk.Label(brand,text='AFS  /  LABORATORIO DIGITAL  •  V0.41',style='Kicker.TLabel').pack(anchor='w');ttk.Label(brand,text='Android Forensic Suite',style='Title.TLabel').pack(anchor='w')
         self.device_metric=tk.StringVar(value='—'); self.case_metric=tk.StringVar(value='Ninguno'); self.operation_metric=tk.StringVar(value='Listo')
         right=ttk.Frame(header);right.pack(side='right',anchor='n');self.project_label=ttk.Label(right,text='Sin proyecto activo',style='Sub.TLabel');self.project_label.pack(anchor='e');ttk.Button(right,text='Gestionar proyectos',style='Accent.TButton',command=self.manage_projects).pack(anchor='e',pady=(6,0))
         body=ttk.Frame(outer); body.pack(fill='both',expand=True)
@@ -100,7 +100,7 @@ class App(tk.Tk):
         self.progress=ttk.Progressbar(outer,mode='determinate',value=0); self.progress.pack(fill='x')
         self.status=ttk.Label(outer,text='Listo. Selecciona una copia o un dispositivo autorizado.'); self.status.pack(anchor='w',pady=3)
         logbox=ttk.Frame(outer); self.logbox=logbox; self.log_visible=False; self.logview=theme.log_widget(logbox,height=3,wrap='word',state='disabled',font=('Consolas',10)); self.logview.pack(side='left',fill='both',expand=True); bar=ttk.Scrollbar(logbox,command=self.logview.yview); bar.pack(side='right',fill='y'); self.logview.configure(yscrollcommand=bar.set)
-        self.append('AFS 0.40 | Motor local inicializado.\nSelecciona un módulo y confirma la autorización para comenzar.'); self.adb.trace_add('write',self.reset_devices); self.source.trace_add('write',lambda *_:self.authorized.set(False)); self.update_mode(); self.after(100,self.poll);  self.protocol('WM_DELETE_WINDOW',self.close)
+        self.append('AFS 0.41 | Motor local inicializado.\nSelecciona un módulo y confirma la autorización para comenzar.'); self.adb.trace_add('write',self.reset_devices); self.source.trace_add('write',lambda *_:self.authorized.set(False)); self.update_mode(); self.after(100,self.poll);  self.protocol('WM_DELETE_WINDOW',self.close)
     def manage_projects(self):
         if self.can_switch():project_manager_ui.Manager(self)
     def choose_mode(self,mode):

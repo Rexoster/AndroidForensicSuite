@@ -8,10 +8,13 @@ import trust_review as trust
 import dependencies as dep
 import theme
 import supervised_install as installer
+import dependency_remove as removal
+import updater
+import runtime_update
 
 class Setup(tk.Tk):
     def __init__(self):
-        super().__init__(); theme.apply(self); self.title('AFS | Centro de instalación 0.40 - instalación supervisada'); self.geometry('1040x660'); self.minsize(820,540)
+        super().__init__(); theme.apply(self); self.title('AFS | Centro de instalación 0.41 - instalación supervisada'); self.geometry('1040x660'); self.minsize(820,540)
         self.config=dep.effective_config(); self.install_dir=Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent; self.reviews=[]; self.results={}; self.q=queue.Queue(); self.busy=False
         pane=ttk.Frame(self,padding=20);pane.pack(fill='both',expand=True)
         ttk.Label(pane,text='Centro de confianza e instalación',style='Title.TLabel').pack(anchor='w')
@@ -27,8 +30,40 @@ class Setup(tk.Tk):
         ttk.Button(actions,text='Configurar motor revisado',command=self.configure_tool).pack(side='left')
         ttk.Button(actions,text='Instalar copia local',command=self.copy_program).pack(side='right',padx=(6,0))
         ttk.Button(actions,text='Abrir programa',style='Accent.TButton',command=self.open_program).pack(side='right')
+        removebar=ttk.Frame(pane);removebar.pack(fill='x',pady=(8,0))
+        ttk.Button(removebar,text='Desinstalar seleccionada',command=self.remove_selected).pack(side='left',padx=(0,6))
+        ttk.Button(removebar,text='Desinstalar propias',command=self.remove_all).pack(side='left',padx=(0,6))
+        ttk.Button(removebar,text='Aplicaciones de Windows',command=self.windows_apps).pack(side='left')
         self.destination=tk.StringVar(value=str(self.install_dir));ttk.Label(pane,textvariable=self.destination,wraplength=900).pack(anchor='w',pady=(8,0))
         self.after(100,self.poll);self.after_idle(self.detect);self.protocol('WM_DELETE_WINDOW',self.close_setup)
+    def windows_apps(self):
+        if self.busy:return
+        if sys.platform=='win32':
+            import os
+            os.startfile('ms-settings:appsfeatures')
+    def remove_selected(self):
+        k=self.selected()
+        if k:self.remove_keys([k])
+    def remove_all(self):
+        self.remove_keys(list(reversed(installer.ORDER)))
+    def remove_keys(self,keys):
+        if self.busy:return
+        base=dep.base_dir()
+        try: keys=[k for k in keys if removal.eligible(base,k)]
+        except Exception as exc:messagebox.showerror('Propiedad',str(exc),parent=self);return
+        if not keys:
+            messagebox.showinfo('Desinstalación','No hay propiedad comprobada. Las instalaciones anteriores a este registro y los módulos Python se protegen. Puedes revisarlas en Aplicaciones de Windows.',parent=self);return
+        if not messagebox.askyesno('Desinstalar dependencias','Cierra la ventana principal de AFS y cualquier otro programa que utilice estas herramientas. Pueden ser compartidas con otros programas. Confirma que no las necesitan y autoriza retirar:\n'+ '\n'.join(trust.SOURCES[k][0] for k in keys),parent=self):return
+        self.busy=True;self.status.set('Desinstalación supervisada…')
+        def work():
+            try:
+                root=runtime_update.layout() if getattr(sys,'frozen',False) else self.install_dir
+                with updater.program_lock(root or self.install_dir):
+                    for k in keys:
+                        self.q.put(('progress',removal.remove(base,k,approved=True)))
+                self.q.put(('removed',))
+            except Exception as exc:self.q.put(('remove_error',str(exc)))
+        threading.Thread(target=work,daemon=True).start()
     def close_setup(self):
         if self.busy:messagebox.showinfo('Operación activa','Finaliza el instalador externo o espera a que termine la operación.',parent=self);return
         self.destroy()
@@ -41,13 +76,15 @@ class Setup(tk.Tk):
         if sys.platform!='win32':messagebox.showinfo('Windows','El instalador integral está destinado a Windows.',parent=self);return
         keys=list(keys or installer.ORDER)
         names='\n'.join(trust.SOURCES[k][0] for k in keys)
-        if not messagebox.askyesno('Instalación supervisada','Se conservarán los componentes localizados sin ejecutarlos. Los faltantes se instalarán desde WinGet, GitHub o PyPI, según corresponda. WinGet puede pedir confirmaciones adicionales. No continúes si Norton mantiene una alerta o la revisión independiente está pendiente.\n\n'+names+'\n\n¿Confirmas la revisión de seguridad y autorizas la instalación?',parent=self):return
+        if not messagebox.askyesno('Instalación supervisada','Cierra la ventana principal de AFS antes de instalar. Se conservarán los componentes localizados sin ejecutarlos. Los faltantes se instalarán desde WinGet, GitHub o PyPI, según corresponda. WinGet puede pedir confirmaciones adicionales. No continúes si Norton mantiene una alerta o la revisión independiente está pendiente.\n\n'+names+'\n\n¿Confirmas la revisión de seguridad y autorizas la instalación?',parent=self):return
         self.busy=True;self.status.set('Instalación supervisada en curso. Consulta también la consola.')
         def work():
             try:
                 def log(msg):
                     self.q.put(('progress',msg))
-                config,report=installer.execute(keys,self.config,dep.base_dir(),log,approved=True)
+                root=runtime_update.layout() if getattr(sys,'frozen',False) else self.install_dir
+                with updater.program_lock(root or self.install_dir):
+                    config,report=installer.execute(keys,self.config,dep.base_dir(),log,approved=True)
                 self.q.put(('installed',config,report))
             except Exception as exc:self.q.put(exc)
         threading.Thread(target=work,daemon=True).start()
@@ -67,6 +104,11 @@ class Setup(tk.Tk):
         except queue.Empty:r=None
         if isinstance(r,tuple) and r[0]=='progress':
             self.status.set(r[1]);self.after(100,self.poll);return
+        if isinstance(r,tuple) and r[0] in ('removed','remove_error'):
+            self.busy=False
+            if r[0]=='remove_error':messagebox.showerror('Desinstalación interrumpida',r[1],parent=self)
+            else:messagebox.showinfo('Desinstalación','Operación confirmada.',parent=self)
+            self.config=dep.effective_config();self.detect();self.after(100,self.poll);return
         if isinstance(r,tuple) and r[0]=='installed':
             _,self.config,report=r;self.busy=False
             self.status.set('Informe: '+str(dep.base_dir()/'ultima_instalacion.json'))
@@ -78,7 +120,10 @@ class Setup(tk.Tk):
             if isinstance(r,Exception):self.status.set(str(r))
             else:
                 self.results=r; self.table.delete(*self.table.get_children())
-                for k,v in r.items():self.table.insert('','end',iid=k,values=(trust.SOURCES[k][0],v['estado'],v['ruta']))
+                for k,v in r.items():
+                    try: owned=removal.eligible(dep.base_dir(),k)
+                    except Exception: owned=False
+                    self.table.insert('','end',iid=k,values=(trust.SOURCES[k][0],v['estado']+(' | propia' if owned else ' | protegida'),v['ruta']))
                 self.status.set('Inventario terminado. Localizado no significa auténtico ni verificado.')
         self.after(100,self.poll)
     def source(self):

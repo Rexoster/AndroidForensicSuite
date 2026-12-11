@@ -2,7 +2,7 @@
 import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-VERSION = '0.40'
+VERSION = '0.41'
 PACKAGES = {
     'sqlitecli': ('SQLite.SQLite', ('sqlite3.exe',)),
     'java': ('EclipseAdoptium.Temurin.21.JRE', ('java.exe',)),
@@ -17,7 +17,7 @@ MANUAL = {
     'fqlite': ('FQLite', 'https://github.com/pawlaszczyk/fqlite/releases'),
     'pyewf': ('libewf / pyewf', 'https://github.com/libyal/libewf'),
 }
-FILES = ('runtime_update.py','runtime_update_ui.py','release_identity.py','launcher.py','supervised_install.py','startup_checked.py','Arranque_Windows.bat','trust_review.py','SEGURIDAD.md','updater.py','update_ui.py','Actualizar.bat','sqlite_resume.py','ewf_resume.py','inventory_resume.py','windows_checks.py','usb_validation.py','Instalar_cifrado.bat','raw_resume.py','protected_backup.py','catalog_repair.py','acquisition_resume.py','project_tools.py','project_manager_ui.py','projects.py','project_ui.py','profiles.py','sqlite_lab.py','install_all.py','fixture_checks.py','release_check.py','Validar_Release_Windows.ps1','local_selftest.py','Autoprueba.bat','dependency_health.py','case_verify.py','f2fs_inventory.py','ext_scan.py','ext_recovery.py','mp4_prefix.py','sqlite_snapshot.py','Instalador_Windows.iss','Compilar_Setup.bat','fs_metadata.py','fragment_lab.py','case_stats.py','stats_view.py','frame_lab.py','thumbnail_grid.py','video_lab.py','multimedia.py','gallery.py','dependencies.py','theme.py','app.py','advanced.py','automatic.py','diagnostico.py','engine.py','evidence.py','ewf.py','formats.py','images.py','partitions.py','pipeline.py','recovery.py','sparse.py','sqlite_history.py','setup_core.py','setup_gui.py','README.md','Iniciar.bat','Probar.bat','Verificar_Windows.bat','Compilar_EXE.bat','Instalar.bat','LICENSES.md','RESULTADOS_PRUEBAS.txt')
+FILES = ('dependency_remove.py','runtime_update.py','runtime_update_ui.py','release_identity.py','launcher.py','supervised_install.py','startup_checked.py','Arranque_Windows.bat','trust_review.py','SEGURIDAD.md','updater.py','update_ui.py','Actualizar.bat','sqlite_resume.py','ewf_resume.py','inventory_resume.py','windows_checks.py','usb_validation.py','Instalar_cifrado.bat','raw_resume.py','protected_backup.py','catalog_repair.py','acquisition_resume.py','project_tools.py','project_manager_ui.py','projects.py','project_ui.py','profiles.py','sqlite_lab.py','install_all.py','fixture_checks.py','release_check.py','Validar_Release_Windows.ps1','local_selftest.py','Autoprueba.bat','dependency_health.py','case_verify.py','f2fs_inventory.py','ext_scan.py','ext_recovery.py','mp4_prefix.py','sqlite_snapshot.py','Instalador_Windows.iss','Compilar_Setup.bat','fs_metadata.py','fragment_lab.py','case_stats.py','stats_view.py','frame_lab.py','thumbnail_grid.py','video_lab.py','multimedia.py','gallery.py','dependencies.py','theme.py','app.py','advanced.py','automatic.py','diagnostico.py','engine.py','evidence.py','ewf.py','formats.py','images.py','partitions.py','pipeline.py','recovery.py','sparse.py','sqlite_history.py','setup_core.py','setup_gui.py','README.md','Iniciar.bat','Probar.bat','Verificar_Windows.bat','Compilar_EXE.bat','Instalar.bat','LICENSES.md','RESULTADOS_PRUEBAS.txt')
 
 def command(key):
     pkg=PACKAGES[key][0]
